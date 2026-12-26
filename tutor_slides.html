@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動課堂 HTML 工作坊 — 導師專用簡報 (Tutor Deck)</title>
+  <style>
+    :root {
+      --bg-stage: #0b1120;
+      --slide-bg: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg-stage);
+      font-family: "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+
+    /* ==================== STAGE & 16:9 SCALING ==================== */
+    .stage-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    body.export-mode .stage-viewport { padding: 0; }
+    body.export-mode .presenter-bar,
+    body.export-mode .notes-drawer,
+    body.export-mode .timer-float { display: none !important; }
+
+    .slide-scaler {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    body.export-mode .slide-scaler {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      background: #f8fafc;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    /* ==================== SLIDE COMMON CHROME ==================== */
+    .s-head {
+      padding: 26px 44px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e2e8f0;
+      background: #fff;
+    }
+
+    .s-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .s-title {
+      margin: 6px 0 0;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .s-time-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fde68a;
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .s-body {
+      flex: 1;
+      padding: 24px 44px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .s-foot {
+      height: 44px;
+      padding: 0 44px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Typography & Cards */
+    .card {
+      background: #fff;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .badge-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: #fff; flex-shrink: 0;
+    }
+
+    .ui-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #e0e7ff;
+      color: #312e81;
+      border: 1.5px solid #a5b4fc;
+      font-weight: 900;
+      font-size: 0.92em;
+    }
+
+    .click-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2.5px solid #ef4444;
+      background: #fff;
+      font-weight: 900;
+      color: #0f172a;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
+    }
+
+    .click-box.blue { background: #2563eb; color: #fff; border-color: #facc15; box-shadow: 0 0 0 4px rgba(250,204,21,0.3); }
+    .click-box.green { background: #16a34a; color: #fff; border-color: #facc15; box-shadow: 0 0 0 4px rgba(250,204,21,0.3); }
+
+    .red-tag {
+      background: #ef4444; color: #fff; font-size: 12px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px;
+    }
+
+    .mock-frame {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .mock-top {
+      background: #e2e8f0;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .mock-inner {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .code-dark {
+      background: #0f172a;
+      color: #6ee7b7;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .action-strip {
+      background: #ecfdf5;
+      border: 2px dashed #10b981;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==================== PRESENTER CONTROL BAR ==================== */
+    .presenter-bar {
+      height: 58px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .p-group { display: flex; align-items: center; gap: 8px; }
+
+    .p-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-btn:hover { background: #334155; }
+    .p-btn.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
+    .p-btn.amber { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
+    .p-btn.emerald { background: #059669; color: #fff; border-color: #34d399; }
+
+    .slide-counter {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fde68a;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* ==================== SPEAKER NOTES DRAWER ==================== */
+    .notes-drawer {
+      background: #111827;
+      color: #f1f5f9;
+      border-top: 2px solid #4f46e5;
+      padding: 14px 24px;
+      display: none;
+      gap: 18px;
+      align-items: flex-start;
+      flex-shrink: 0;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .notes-drawer.open { display: flex; }
+
+    /* ==================== FLOATING COUNTDOWN TIMER ==================== */
+    .timer-float {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 12px 16px;
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      min-width: 240px;
+    }
+    .timer-float.open { display: flex; }
+
+    /* ==================== MODALS (GRID & HANDOUT QR) ==================== */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .overlay-modal.open { display: flex; }
+
+    .overlay-card {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .grid-picker {
+      padding: 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .grid-item.cur { border-color: #4f46e5; background: #eef2ff; }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .presenter-bar, .notes-drawer, .timer-float, .overlay-modal { display: none !important; }
+      .stage-shell, .stage-viewport { display: block; height: auto; padding: 0; }
+      .slide-scaler { transform: none !important; width: 100%; height: auto; box-shadow: none; }
+      .slide { display: flex !important; page-break-after: always; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="slide-scaler" id="slideScaler">
+
+        <!-- ==================== SLIDE 1: COVER ==================== -->
+        <section class="slide active" data-title="封面：互動課堂 HTML 工作坊" style="background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 55%,#0f4c5c 100%);color:#fff;padding:56px 64px;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="padding:8px 18px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fde68a;font-size:17px;font-weight:900;">
+              ✨ 全科教師專業發展工作坊 · 75 分鐘零編程實戰
+            </span>
+            <span style="font-size:16px;color:#cbd5e1;font-weight:800;">只需要你的 1 個 Gmail 帳號</span>
+          </div>
+
+          <div style="max-width:1020px;">
+            <h1 style="margin:0;font-size:52px;line-height:1.22;font-weight:900;letter-spacing:-0.01em;">
+              從「靜態模擬器」進化為<br>
+              <span style="color:#34d399;">即時收回全班學習數據</span>的互動課堂 HTML
+            </h1>
+            <p style="margin:22px 0 0;font-size:23px;line-height:1.5;color:#e2e8f0;max-width:920px;">
+              不用寫程式、不用等 IT 開戶！只要用你平時的 <strong>Gmail</strong>，跟著紅圈圖解 4 個步驟，今天就能帶走一條學生 iPad 掃 QR Code 即用、能收齊答案與錯題圖表的專屬課堂網頁！
+            </p>
+          </div>
+
+          <div class="grid-3" style="gap:18px;">
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.18);border-radius:18px;padding:18px 20px;">
+              <div style="font-size:20px;font-weight:900;color:#fde68a;">📁 Google Drive</div>
+              <div style="font-size:15px;color:#cbd5e1;margin-top:4px;">直接讀取你現有工作紙，免重打</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.18);border-radius:18px;padding:18px 20px;">
+              <div style="font-size:20px;font-weight:900;color:#6ee7b7;">🔥 專屬 Firebase</div>
+              <div style="font-size:15px;color:#cbd5e1;margin-top:4px;">Gmail 免費雲端收集箱，設定一次永久用</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.18);border-radius:18px;padding:18px 20px;">
+              <div style="font-size:20px;font-weight:900;color:#7dd3fc;">🐙 GitHub Pages + QR</div>
+              <div style="font-size:15px;color:#cbd5e1;margin-top:4px;">免費變網址，學生 iPad 一掃即入</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: STATIC VS DATA-COLLECTING ==================== -->
+        <section class="slide" data-title="核心突破：模擬器 vs 實時數據課堂">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--indigo-soft);color:var(--indigo);">💡 點解今日要學呢個工作坊？</span>
+              <h2 class="s-title">告別「學生玩完就完」！把單向模擬變成雙向實時數據課堂</h2>
+            </div>
+            <span class="s-time-pill">0–5 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-2" style="align-items:stretch;">
+              <!-- OLD -->
+              <div class="card" style="background:#fff5f5;border-color:#fda4af;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:24px;color:#9f1239;">❌ 普通 HTML 模擬器（單向）</strong>
+                  <span style="background:#ffe4e6;color:#9f1239;padding:5px 12px;border-radius:999px;font-weight:900;font-size:14px;">收唔到學生數據</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:22px 16px;border:1.5px solid #fecdd3;text-align:center;">
+                  <div style="flex:1;"><div style="font-size:40px;">📱</div><strong style="font-size:17px;">學生自己按</strong></div>
+                  <div style="font-size:28px;color:#e11d48;font-weight:900;">➜</div>
+                  <div style="flex:1;"><div style="font-size:40px;">💨</div><strong style="font-size:17px;">關頁即消失</strong></div>
+                  <div style="font-size:28px;color:#e11d48;font-weight:900;">➜</div>
+                  <div style="flex:1;"><div style="font-size:40px;">🤷</div><strong style="font-size:17px;">老師看不到</strong></div>
+                </div>
+                <ul style="margin:0;padding-left:22px;font-size:17px;color:#881337;line-height:1.8;">
+                  <li>學生有冇認真思考？老師只能逐枱巡視。</li>
+                  <li>全班哪條題目最易錯？沒有即時統計。</li>
+                  <li>課後沒有紀錄，難追蹤學習成長。</li>
+                </ul>
+              </div>
+
+              <!-- NEW -->
+              <div class="card" style="background:linear-gradient(180deg,#ecfdf5 0%,#f0f9ff 100%);border-color:#10b981;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:24px;color:#065f46;">✅ 今日作品：聯網數據課堂（雙向）</strong>
+                  <span style="background:#d1fae5;color:#065f46;padding:5px 12px;border-radius:999px;font-weight:900;font-size:14px;">即時全班同步！</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:22px 16px;border:1.5px solid #6ee7b7;text-align:center;">
+                  <div style="flex:1;"><div style="font-size:40px;">📷</div><strong style="font-size:17px;">掃 QR 作答</strong></div>
+                  <div style="font-size:28px;color:#059669;font-weight:900;">➜</div>
+                  <div style="flex:1;"><div style="font-size:40px;">🔥</div><strong style="font-size:17px;">存入你 Gmail<br>Firebase</strong></div>
+                  <div style="font-size:28px;color:#059669;font-weight:900;">➜</div>
+                  <div style="flex:1;"><div style="font-size:40px;">📊</div><strong style="font-size:17px;">大銀幕圖表<br>＋ CSV 存檔</strong></div>
+                </div>
+                <ul style="margin:0;padding-left:22px;font-size:17px;color:#065f46;line-height:1.8;">
+                  <li><strong>即時匿名投影同儕牆</strong>，安心討論錯處。</li>
+                  <li><strong>5 分鐘小測實時長條圖</strong>，一眼找出全班弱點。</li>
+                  <li><strong>100% 數據歸你自己的 Gmail</strong>，一鍵匯出 CSV！</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>2 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 3: 3 PILLARS & 5-STEP FLOW ==================== -->
+        <section class="slide" data-title="教學框架：三大支柱與 5 步課堂流">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--emerald-soft);color:#065f46;">🎯 技術服務教學</span>
+              <h2 class="s-title">同一套 5 步互動課堂框架，扣緊學校三大年度關注支柱</h2>
+            </div>
+            <span class="s-time-pill">0–10 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-3">
+              <div class="card" style="background:#fffbeb;border-color:#fcd34d;">
+                <div style="font-size:34px;">🌱</div>
+                <h3 style="margin:6px 0;font-size:22px;color:#92400e;">支柱一：容錯文化</h3>
+                <p style="margin:0;font-size:16px;color:#78350f;">第一輪大膽探索作答，老師開啟<strong>匿名投影（Team Alpha–Mu）</strong>，讓全班專注討論想法而非怕出醜。</p>
+              </div>
+              <div class="card" style="background:#ecfdf5;border-color:#6ee7b7;">
+                <div style="font-size:34px;">📈</div>
+                <h3 style="margin:6px 0;font-size:22px;color:#065f46;">支柱二：看得見的成長</h3>
+                <p style="margin:0;font-size:16px;color:#047857;">經過同儕互評後，學生可選擇「確認正確」或「修正升級（v1→v2）」，自動生成<strong>成長見證卡</strong>！</p>
+              </div>
+              <div class="card" style="background:#f0f9ff;border-color:#7dd3fc;">
+                <div style="font-size:34px;">🎯</div>
+                <h3 style="margin:6px 0;font-size:22px;color:#0369a1;">支柱三：刻意練習</h3>
+                <p style="margin:0;font-size:16px;color:#0c4a6e;">課尾 5 分鐘個人小測（4 條常見誤解 MC），教師面板即時顯示<strong>每題答對率圖表</strong>精準回饋。</p>
+              </div>
+            </div>
+
+            <!-- 5-Step Classroom Flow Strip -->
+            <div class="card" style="background:#0f172a;color:#fff;border-color:#334155;padding:18px 24px;">
+              <div style="font-size:15px;font-weight:800;color:#fde68a;margin-bottom:12px;">🚀 學生在 iPad 上會經歷的 5 個流暢步驟（老師可逐頁解鎖控制節奏）：</div>
+              <div class="grid-5" style="text-align:center;">
+                <div style="background:rgba(255,255,255,0.09);border-radius:14px;padding:12px;"><strong style="color:#fda4af;display:block;font-size:16px;">Step 1</strong><span style="font-size:14px;">Round 1 探索<br>拖放詞卡造句</span></div>
+                <div style="background:rgba(255,255,255,0.09);border-radius:14px;padding:12px;"><strong style="color:#7dd3fc;display:block;font-size:16px;">Step 2</strong><span style="font-size:14px;">同儕互評牆<br>核對證據＋按讚</span></div>
+                <div style="background:rgba(255,255,255,0.09);border-radius:14px;padding:12px;"><strong style="color:#6ee7b7;display:block;font-size:16px;">Step 3</strong><span style="font-size:14px;">Round 2 修正<br>v1→v2 成長卡</span></div>
+                <div style="background:rgba(255,255,255,0.09);border-radius:14px;padding:12px;"><strong style="color:#c4b5fd;display:block;font-size:16px;">Step 4</strong><span style="font-size:14px;">5 分鐘小測<br>實時錯題圖表</span></div>
+                <div style="background:rgba(255,255,255,0.09);border-radius:14px;padding:12px;"><strong style="color:#fde68a;display:block;font-size:16px;">Step 5</strong><span style="font-size:14px;">延伸總結圖<br>一鍵下載 PNG</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>3 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 4: 75-MIN ROADMAP & GMAIL PASSPORT ==================== -->
+        <section class="slide" data-title="75 分鐘流程與 Gmail 準備護照">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--amber-soft);color:#92400e;">🗺️ 今日路線圖</span>
+              <h2 class="s-title">75 分鐘工作坊流程 ＋ 「一個 Gmail 走天涯」準備護照</h2>
+            </div>
+            <span class="s-time-pill">全景導覽</span>
+          </div>
+          <div class="s-body">
+            <!-- 5 Timeline Blocks -->
+            <div class="grid-5">
+              <div class="card" style="background:#fffbeb;border-color:#fbbf24;padding:16px;">
+                <div style="font-size:14px;font-weight:900;color:#b45309;">0–10 min</div>
+                <div style="font-size:19px;font-weight:900;margin:4px 0;">1. 體驗學生視角</div>
+                <div style="font-size:14px;color:var(--ink-2);">掃 QR 親身試玩示範課堂</div>
+              </div>
+              <div class="card" style="background:#f0f9ff;border-color:#38bdf8;padding:16px;">
+                <div style="font-size:14px;font-weight:900;color:#0369a1;">10–20 min</div>
+                <div style="font-size:19px;font-weight:900;margin:4px 0;">2. Drive 教材庫</div>
+                <div style="font-size:14px;color:var(--ink-2);">建立資料夾放 1–3 份工作紙</div>
+              </div>
+              <div class="card" style="background:#fff7ed;border-color:#fb923c;padding:16px;">
+                <div style="font-size:14px;font-weight:900;color:#c2410c;">20–35 min</div>
+                <div style="font-size:19px;font-weight:900;margin:4px 0;">3. 建 Firebase</div>
+                <div style="font-size:14px;color:var(--ink-2);">開專屬數據箱（一生做一次！）</div>
+              </div>
+              <div class="card" style="background:#eef2ff;border-color:#818cf8;padding:16px;">
+                <div style="font-size:14px;font-weight:900;color:#4338ca;">35–55 min</div>
+                <div style="font-size:19px;font-weight:900;margin:4px 0;">4. AI 生 HTML</div>
+                <div style="font-size:14px;color:var(--ink-2);">複製指令貼 Gemini 下載檔</div>
+              </div>
+              <div class="card" style="background:#ecfdf5;border-color:#34d399;padding:16px;">
+                <div style="font-size:14px;font-weight:900;color:#047857;">55–75 min</div>
+                <div style="font-size:19px;font-weight:900;margin:4px 0;">5. 上線 ＋ QR</div>
+                <div style="font-size:14px;color:var(--ink-2);">放上 GitHub 並掃碼實測！</div>
+              </div>
+            </div>
+
+            <!-- Gmail Passport -->
+            <div class="card" style="background:linear-gradient(135deg,#eef2ff 0%,#ecfdf5 100%);border-color:#818cf8;padding:22px 26px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <strong style="font-size:21px;color:#1e1b4b;">🪪 請各位老師現在先打開瀏覽器，登入你的「個人 Gmail」帳號！</strong>
+                <span style="background:#fee2e2;color:#b91c1c;padding:6px 14px;border-radius:999px;font-weight:900;font-size:15px;">✉️ 全部 4 個工具用同一個 Gmail</span>
+              </div>
+              <div class="grid-4">
+                <div style="background:#fff;border-radius:14px;padding:14px;border:1.5px solid #cbd5e1;text-align:center;">
+                  <div style="font-size:28px;">📁</div><strong style="font-size:16px;">Google Drive</strong><div style="font-size:13px;color:var(--muted);">放工作紙</div>
+                </div>
+                <div style="background:#fff;border-radius:14px;padding:14px;border:1.5px solid #cbd5e1;text-align:center;">
+                  <div style="font-size:28px;">🔥</div><strong style="font-size:16px;">Firebase</strong><div style="font-size:13px;color:var(--muted);">收學生答案</div>
+                </div>
+                <div style="background:#fff;border-radius:14px;padding:14px;border:1.5px solid #cbd5e1;text-align:center;">
+                  <div style="font-size:28px;">✨</div><strong style="font-size:16px;">Gemini AI</strong><div style="font-size:13px;color:var(--muted);">自動寫網頁</div>
+                </div>
+                <div style="background:#fff;border-radius:14px;padding:14px;border:1.5px solid #cbd5e1;text-align:center;">
+                  <div style="font-size:28px;">🐙</div><strong style="font-size:16px;">GitHub</strong><div style="font-size:13px;color:var(--muted);">免費變網址</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>4 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 5: PART 1 STUDENT DEMO + CROSS SUBJECT ==================== -->
+        <section class="slide" data-title="實戰體驗：先做一次學生 ＋ 跨科範例">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--amber-soft);color:#92400e;">📱 Part 1 · 體驗示範</span>
+              <h2 class="s-title">先用手機／iPad 體驗學生視角，再看各科如何套用！</h2>
+            </div>
+            <span class="s-time-pill">0–10 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-5">
+              <div class="card" style="padding:16px;border-color:#bae6fd;background:#f0f9ff;">
+                <div style="font-size:30px;">🧪</div>
+                <strong style="font-size:18px;color:#0369a1;display:block;margin:4px 0;">科學 / 理科</strong>
+                <div style="font-size:14px;color:var(--ink-2);">酸鹼指示劑兩輪實驗 → 互查證據 → 成長卡 → 誤解小測</div>
+              </div>
+              <div class="card" style="padding:16px;border-color:#c7d2fe;background:#eef2ff;">
+                <div style="font-size:30px;">📖</div>
+                <strong style="font-size:18px;color:#3730a3;display:block;margin:4px 0;">英文科</strong>
+                <div style="font-size:14px;color:var(--ink-2);">拖放論點句 Draft v1 → 同儕評說服力 → 升級段落 v2</div>
+              </div>
+              <div class="card" style="padding:16px;border-color:#fecdd3;background:#fff1f2;">
+                <div style="font-size:30px;">✍️</div>
+                <strong style="font-size:18px;color:#be123c;display:block;margin:4px 0;">中文科</strong>
+                <div style="font-size:14px;color:var(--ink-2);">議論文論證方法初判 → 匿名討論 → 改寫精準論點句</div>
+              </div>
+              <div class="card" style="padding:16px;border-color:#fcd34d;background:#fffbeb;">
+                <div style="font-size:30px;">📐</div>
+                <strong style="font-size:18px;color:#b45309;display:block;margin:4px 0;">數學科</strong>
+                <div style="font-size:14px;color:var(--ink-2);">恆等式錯解診斷 → 比較錯因 → 挑戰符號陷阱小測</div>
+              </div>
+              <div class="card" style="padding:16px;border-color:#a7f3d0;background:#ecfdf5;">
+                <div style="font-size:30px;">🌍</div>
+                <strong style="font-size:18px;color:#047857;display:block;margin:4px 0;">人文 / 公社</strong>
+                <div style="font-size:14px;color:var(--ink-2);">單一史料立場判斷 → 加入對立史料 → 比較立場轉變</div>
+              </div>
+            </div>
+
+            <div class="action-strip" style="background:#eef2ff;border-color:#4f46e5;color:#1e1b4b;font-size:19px;padding:18px 24px;">
+              <span style="font-size:28px;">👉</span>
+              <span><strong>導師現在動作：</strong>按下方工具列 <strong>「📷 投影手冊 QR」</strong>，讓全場老師掃碼打開<strong>《零門檻圖解實戰手冊》</strong>網頁，並一齊試玩示範課堂！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>5 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 6: STEP 1 GOOGLE DRIVE ==================== -->
+        <section class="slide" data-title="步驟一：整理 Google Drive 教材夾">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--sky-soft);color:#0369a1;">📁 步驟一（必做）</span>
+              <h2 class="s-title">不用重打工作紙！30 秒建立 Google Drive 教材資料夾</h2>
+            </div>
+            <span class="s-time-pill">10–20 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-3">
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--sky);">1</span>
+                  <strong style="font-size:20px;">開一個新資料夾</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">drive.google.com（用 Gmail 登入）</div>
+                  <div class="mock-inner">
+                    <div><span class="click-box">➕ 新增 (New) <span class="red-tag">①按這</span></span></div>
+                    <div style="background:#dbeafe;color:#1e40af;padding:8px 10px;border-radius:9px;font-weight:900;">📁 新資料夾 (New folder) <span class="red-tag">②</span></div>
+                    <div>起名例：<code>F2_Science_Materials</code></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--sky);">2</span>
+                  <strong style="font-size:20px;">拖入 1–3 份教材</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">📁 F2_Science_Materials</div>
+                  <div class="mock-inner" style="text-align:center;">
+                    <div style="border:2.5px dashed #38bdf8;background:#f0f9ff;border-radius:12px;padding:18px 10px;">
+                      <div style="font-size:34px;">📄 📊 📑</div>
+                      <strong style="color:#0369a1;font-size:16px;">直接把工作紙 PDF / Word / PPT 拖進去！</strong>
+                    </div>
+                    <div style="font-size:14px;color:var(--muted);">檔案愈精準，AI 出題愈貼合校本！</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--sky);">3</span>
+                  <strong style="font-size:20px;">在手冊填寫名稱</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">工作坊手冊 → 步驟一</div>
+                  <div class="mock-inner">
+                    <div style="background:#fff;border:2px solid #0284c7;border-radius:10px;padding:10px;font-weight:800;color:#0369a1;">
+                      F2_Science_Materials
+                    </div>
+                    <div style="color:#059669;font-weight:800;">✨ 會自動帶入步驟三！</div>
+                    <div style="font-size:14px;color:var(--muted);">現場沒帶工作紙？也可直接選跨科範例練習！</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-strip">
+              <span style="font-size:24px;">⏱️</span>
+              <span><strong>動手時間（5–10 分鐘）：</strong>請打開 Google Drive 建立資料夾並放入 1 份教材 → 在手冊步驟一按「標記完成」！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>6 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 7: STEP 2A FIREBASE CREATE ==================== -->
+        <section class="slide" data-title="步驟二（上）：建立專屬免費 Firebase 收集箱">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--amber-soft);color:#b45309;">🔥 步驟二（上集 · 必做）</span>
+              <h2 class="s-title">開設你的免費「學生答案收集箱」Firebase（一生只需做一次！）</h2>
+            </div>
+            <span class="s-time-pill">20–28 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-2">
+              <!-- Left: Create Project -->
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--amber);">1</span>
+                  <strong style="font-size:21px;">用 Gmail 登入並建立新專案</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">console.firebase.google.com</div>
+                  <div class="mock-inner">
+                    <div><span class="click-box blue">➕ Create a project <span class="red-tag">①按這</span></span></div>
+                    <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;">
+                      ② 專案改名：<code>my-class-sync</code> → 按 <strong>Continue</strong>
+                    </div>
+                    <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;">
+                      <span>③ Google Analytics</span>
+                      <span style="background:#e2e8f0;padding:3px 10px;border-radius:999px;font-weight:800;">⚪ 關閉（較快！）</span>
+                    </div>
+                    <div><span class="click-box blue">Create project <span class="red-tag">④等約 30 秒</span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Create Realtime DB -->
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--amber);">2</span>
+                  <strong style="font-size:21px;">開啟 Realtime Database（勿選錯！）</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">左邊深色選單 → Build</div>
+                  <div class="mock-inner">
+                    <div style="display:flex;gap:12px;">
+                      <div style="background:#1e293b;color:#cbd5e1;border-radius:10px;padding:10px;width:190px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
+                        <div style="color:#fde68a;font-weight:900;">▼ Build <span class="red-tag">①</span></div>
+                        <div style="background:#2563eb;color:#fff;padding:6px 8px;border-radius:7px;font-weight:900;box-shadow:0 0 0 2px #facc15;">⚡ Realtime Database <span class="red-tag">②</span></div>
+                        <div style="opacity:0.45;padding:4px 8px;">Firestore (不要選)</div>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;gap:9px;">
+                        <span class="click-box blue" style="width:fit-content;">Create Database <span class="red-tag">③</span></span>
+                        <div style="background:#fef3c7;padding:8px 10px;border-radius:9px;font-weight:900;color:#92400e;">
+                          🌏 地區必選：<br>Singapore (asia-southeast1)
+                        </div>
+                        <div style="background:#ecfdf5;padding:8px 10px;border-radius:9px;font-weight:900;color:#065f46;">
+                          🔘 選 Start in test mode → 按 Enable
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-strip" style="background:#fffbeb;border-color:#f59e0b;color:#78350f;">
+              <span style="font-size:24px;">👀</span>
+              <span><strong>導師巡堂重點：</strong>提醒大家一定要選 <strong>Realtime Database</strong>（不是 Firestore），地區選 <strong>Singapore</strong>！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>7 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 8: STEP 2B FIREBASE RULES & SMART PASTE ==================== -->
+        <section class="slide" data-title="步驟二（下）：Rules 按 Publish ＋ 懶人貼上測綠燈">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--amber-soft);color:#b45309;">🔥 步驟二（下集 · 最關鍵！）</span>
+              <h2 class="s-title">設定永久規則（必按 Publish！）＋ 懶人貼上測出綠燈 200 OK</h2>
+            </div>
+            <span class="s-time-pill">28–35 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-2">
+              <!-- Rules -->
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;border-color:#f59e0b;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--rose);">3</span>
+                  <strong style="font-size:21px;color:#9f1239;">設定 Rules（99% 新手漏按 Publish！）</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">Realtime Database 頂部分頁</div>
+                  <div class="mock-inner">
+                    <div style="display:flex;gap:12px;align-items:center;">
+                      <span style="color:#64748b;font-weight:800;">Data</span>
+                      <span class="click-box">Rules <span class="red-tag">①點這頁</span></span>
+                      <span style="color:#64748b;">Backups</span>
+                    </div>
+                    <div class="code-dark">{ "rules": { "lessons": { ".read": true, ".write": true } } }</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span style="font-weight:800;color:#065f46;">② 全選舊字並貼上（手冊可一鍵複製）</span>
+                      <span class="click-box blue">Publish <span class="red-tag">③必按!</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Config + Smart Paste -->
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;border-color:#10b981;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="badge-num" style="background:var(--emerald);">4</span>
+                  <strong style="font-size:21px;color:#065f46;">複製設定碼 → 貼進手冊「懶人解析器」</strong>
+                </div>
+                <div class="mock-frame">
+                  <div class="mock-top">左上角 ⚙️ Project settings → 最底 Your apps</div>
+                  <div class="mock-inner">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span class="click-box">⚙️ 齒輪</span> ➜
+                      <span class="click-box blue">&lt;/&gt; <span class="red-tag">①按這</span></span> ➜
+                      <strong>Register app</strong>
+                    </div>
+                    <div style="background:#ecfdf5;border:1.5px solid #34d399;border-radius:10px;padding:10px;font-weight:800;color:#065f46;">
+                      ② 把整段 <code>firebaseConfig</code> 複製，直接貼進手冊「懶人自動貼上區」！（再把 Data 頁的 Database URL 貼入第 1 格）
+                    </div>
+                    <div style="text-align:center;">
+                      <span style="display:inline-block;background:#d1fae5;color:#065f46;border:2px solid #10b981;padding:6px 18px;border-radius:999px;font-weight:900;font-size:17px;">
+                        ⚡ 按「測試連線」→ 見到 ✅ 連線成功！(200 OK) 即過關！
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-strip">
+              <span style="font-size:24px;">🏆</span>
+              <span><strong>全場驗收標準：</strong>請舉手示意你已見到綠色 <strong>「✅ 連線成功！(200 OK)」</strong>！（見到 401/403 請立刻檢查 Rules 有沒有按 Publish！）</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>8 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 9: STEP 3 AI PROMPT + HTML SAVER ==================== -->
+        <section class="slide" data-title="步驟三：AI 一鍵生成 HTML ＋ 懶人轉存工具">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--indigo-soft);color:var(--indigo);">✨ 步驟三（必做 · 最有成功感！）</span>
+              <h2 class="s-title">不用寫一行程式碼！1 分鐘讓 Gemini 幫你做出互動課堂 HTML</h2>
+            </div>
+            <span class="s-time-pill">35–55 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-4">
+              <div class="card" style="background:#eef2ff;border-color:#a5b4fc;text-align:center;display:flex;flex-direction:column;gap:10px;">
+                <span class="badge-num" style="background:var(--indigo);margin:0 auto;">1</span>
+                <div style="font-size:42px;">📝</div>
+                <strong style="font-size:19px;">填寫科目與課題</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">在手冊步驟三填寫班別、課題、勾選功能（你的 Firebase 已自動填入！）</div>
+              </div>
+
+              <div class="card" style="background:#ecfdf5;border-color:#6ee7b7;text-align:center;display:flex;flex-direction:column;gap:10px;">
+                <span class="badge-num" style="background:var(--emerald);margin:0 auto;">2</span>
+                <div style="font-size:42px;">📋</div>
+                <strong style="font-size:19px;">一鍵複製指令</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">按綠色 <strong>「📋 一鍵複製指令」</strong>，再按旁邊藍色按鈕打開 <strong>Gemini</strong>。</div>
+              </div>
+
+              <div class="card" style="background:#f0f9ff;border-color:#7dd3fc;text-align:center;display:flex;flex-direction:column;gap:10px;">
+                <span class="badge-num" style="background:var(--sky);margin:0 auto;">3</span>
+                <div style="font-size:42px;">✨</div>
+                <strong style="font-size:19px;">貼入 Gemini 發送</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">按 <strong>＋</strong> 附上工作紙（或 <code>@Google Drive</code>），貼上指令，等 1 分鐘！</div>
+              </div>
+
+              <div class="card" style="background:#fffbeb;border-color:#fcd34d;text-align:center;display:flex;flex-direction:column;gap:10px;">
+                <span class="badge-num" style="background:var(--amber);margin:0 auto;">4</span>
+                <div style="font-size:42px;">💾</div>
+                <strong style="font-size:19px;">懶人轉存 .html</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">複製 AI 程式碼貼回手冊<strong>「懶人轉存 .html 工具」</strong>一鍵下載！</div>
+              </div>
+            </div>
+
+            <div class="action-strip" style="background:#eef2ff;border-color:#6366f1;color:#1e1b4b;">
+              <span style="font-size:24px;">💡</span>
+              <span><strong>為什麼要用手冊內置的「懶人轉存 .html 工具」？</strong> 避免電腦新手用記事本存檔時不小心存成 <code>lesson.html.txt</code>！貼上按一下，即刻下載兼可按「👀 預覽效果」！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>9 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 10: STEP 4 GITHUB PAGES + QR ==================== -->
+        <section class="slide" data-title="步驟四：GitHub Pages 免費上線 ＋ QR Code">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--emerald-soft);color:#047857;">🐙 步驟四（必做 · 最後臨門一腳！）</span>
+              <h2 class="s-title">2 分鐘免費放上 GitHub Pages → 生成課堂 QR Code！</h2>
+            </div>
+            <span class="s-time-pill">55–65 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-4">
+              <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;"><span class="badge-num" style="background:var(--emerald);">1</span><strong style="font-size:18px;">建免費倉庫</strong></div>
+                <div style="font-size:15px;color:var(--ink-2);line-height:1.6;">
+                  去 <strong>github.com</strong>（可用 Gmail 登入）→ 右上 <span class="ui-chip">+</span> → <span class="ui-chip">New repository</span> → 命名 <code>class-lab</code> → 保持 <strong>Public</strong> → 按綠掣！
+                </div>
+              </div>
+
+              <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;"><span class="badge-num" style="background:var(--emerald);">2</span><strong style="font-size:18px;">拖入 .html 檔</strong></div>
+                <div style="font-size:15px;color:var(--ink-2);line-height:1.6;">
+                  按藍字 <span class="ui-chip">uploading an existing file</span> → 拖入剛下載的 <code>f2-lesson1.html</code>（英文無空格）→ 拉到底按 <span class="ui-chip">Commit changes</span>！
+                </div>
+              </div>
+
+              <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;"><span class="badge-num" style="background:var(--emerald);">3</span><strong style="font-size:18px;">開啟 Pages</strong></div>
+                <div style="font-size:15px;color:var(--ink-2);line-height:1.6;">
+                  按上方 <span class="ui-chip">⚙️ Settings</span> → 左側 <span class="ui-chip">Pages</span> → Branch 選 <strong>main</strong> → 按 <strong>Save</strong> → <strong>等 1 分鐘</strong>按 F5！
+                </div>
+              </div>
+
+              <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;background:#ecfdf5;border-color:#10b981;">
+                <div style="display:flex;align-items:center;gap:8px;"><span class="badge-num" style="background:var(--emerald);">4</span><strong style="font-size:18px;">拼網址＋QR</strong></div>
+                <div style="font-size:15px;color:#065f46;line-height:1.6;">
+                  在手冊步驟四的<strong>「3 格自動拼網址器」</strong>填入用戶名、倉庫名、檔名 → 一鍵生成高清 QR Code！
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background:#0f172a;color:#fff;text-align:center;padding:18px 24px;">
+              <div style="font-size:15px;color:#94a3b8;margin-bottom:6px;">課堂公開網址格式（手冊會自動幫你拼好）：</div>
+              <div style="font-family:monospace;font-size:24px;font-weight:900;">
+                https://<span style="color:#7dd3fc;">你的用戶名</span>.github.io/<span style="color:#fde68a;">class-lab</span>/<span style="color:#6ee7b7;">f2-lesson1.html</span>
+              </div>
+            </div>
+
+            <div class="action-strip">
+              <span style="font-size:24px;">🎉</span>
+              <span><strong>實測時刻：</strong>拿出你的手機掃描自己剛生成的 QR Code，試交一題答案，看看老師面板有沒有即時彈出來！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>10 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 11: STEP 5 OPTIONAL AI COACH ==================== -->
+        <section class="slide" data-title="步驟五（選修）：免費蘇格拉底 AI 導師">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--teal-soft);color:#0f766e;">🤖 步驟五（✨ 選修進階 · 可課後再試）</span>
+              <h2 class="s-title">升級加分項：加入免費內置「蘇格拉底 AI 導師」（香港免 403）</h2>
+            </div>
+            <span class="s-time-pill">65–70 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="card" style="background:#f0fdfa;border-color:#2dd4bf;padding:16px 22px;font-size:17px;color:#115e59;">
+              <strong>🌟 安心提示：</strong>完成步驟一至四，你的課堂已經 <strong>100% 完整可用</strong>！若日後想讓學生在網頁內即場問 AI（只用提問引導、不直接給答案），可按手冊步驟五做這 3 個免費動作：
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                  <span class="badge-num" style="background:var(--teal);">1</span>
+                  <strong style="font-size:20px;">開 Cloudflare Worker</strong>
+                </div>
+                <p style="margin:0;font-size:16px;color:var(--ink-2);line-height:1.6;">
+                  去 <code>dash.cloudflare.com</code> → <span class="ui-chip">Workers &amp; Pages</span> → <span class="ui-chip">Create</span> → 選 <strong>Hello World</strong> → Deploy。
+                </p>
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                  <span class="badge-num" style="background:var(--teal);">2</span>
+                  <strong style="font-size:20px;">綁定 Workers AI</strong>
+                </div>
+                <p style="margin:0;font-size:16px;color:var(--ink-2);line-height:1.6;">
+                  <span class="ui-chip">Settings</span> → <span class="ui-chip">Bindings</span> → <span class="ui-chip">Add</span> → 選 <strong>Workers AI</strong> → Variable name 填大寫 <code>AI</code> → Deploy。
+                </p>
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                  <span class="badge-num" style="background:var(--teal);">3</span>
+                  <strong style="font-size:20px;">貼上 worker.js 即可</strong>
+                </div>
+                <p style="margin:0;font-size:16px;color:var(--ink-2);line-height:1.6;">
+                  按 <span class="ui-chip">Edit code</span> → 貼上手冊的 <code>worker.js</code> → Deploy。免 API Key、免翻牆，香港實測極穩定！
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>11 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 12: STEP 6 PRE-LESSON CHECKLIST ==================== -->
+        <section class="slide" data-title="步驟六：上課前 2 分鐘零失誤清單">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--purple-soft);color:#6d28d9;">✅ 步驟六 · 課室實戰秘訣</span>
+              <h2 class="s-title">走進課室前 2 分鐘「零失誤」檢查清單</h2>
+            </div>
+            <span class="s-time-pill">70–75 分鐘</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-5">
+              <div class="card" style="background:#faf5ff;border-color:#c4b5fd;padding:18px;text-align:center;">
+                <div style="font-size:40px;">🟢</div>
+                <strong style="font-size:18px;color:#4c1d95;display:block;margin:8px 0;">1. 睇綠燈</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">確認左上角顯示綠燈 <code>Cloud Sync Active</code></div>
+              </div>
+              <div class="card" style="background:#faf5ff;border-color:#c4b5fd;padding:18px;text-align:center;">
+                <div style="font-size:40px;">👥</div>
+                <strong style="font-size:18px;color:#4c1d95;display:block;margin:8px 0;">2. 設組數</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">入教師面板選班別並設今日組數（4–12 組）</div>
+              </div>
+              <div class="card" style="background:#faf5ff;border-color:#c4b5fd;padding:18px;text-align:center;">
+                <div style="font-size:40px;">🔒</div>
+                <strong style="font-size:18px;color:#4c1d95;display:block;margin:8px 0;">3. 鎖步數</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">先鎖 Step 2–5；講書時按 <code>Pause iPads</code> 全班鎖屏</div>
+              </div>
+              <div class="card" style="background:#faf5ff;border-color:#c4b5fd;padding:18px;text-align:center;">
+                <div style="font-size:40px;">🧹</div>
+                <strong style="font-size:18px;color:#4c1d95;display:block;margin:8px 0;">4. 清試玩</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">按 <code>Clear Class</code> 清空課前測試數據（會保留組數）</div>
+              </div>
+              <div class="card" style="background:#faf5ff;border-color:#c4b5fd;padding:18px;text-align:center;">
+                <div style="font-size:40px;">📷</div>
+                <strong style="font-size:18px;color:#4c1d95;display:block;margin:8px 0;">5. 投 QR</strong>
+                <div style="font-size:14.5px;color:var(--ink-2);">全班 iPad 相機一掃，1 分鐘內正式開課！</div>
+              </div>
+            </div>
+
+            <div class="action-strip" style="background:#f5f3ff;border-color:#8b5cf6;color:#4c1d95;">
+              <span style="font-size:24px;">🎓</span>
+              <span><strong>課室秩序法寶：</strong>「Pause iPads」按鈕一按，全班 30 部 iPad 螢幕立即變暗顯示「請抬頭看老師」——完全不怕學生低頭玩平板！</span>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>12 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 13: TROUBLESHOOTING RADAR ==================== -->
+        <section class="slide" data-title="急救雷達：新手最常見 4 大狀況">
+          <div class="s-head">
+            <div>
+              <span class="s-kicker" style="background:var(--rose-soft);color:#be123c;">🛟 10 秒急救指南</span>
+              <h2 class="s-title">遇到問題唔使驚！最常見 4 大狀況 10 秒即解</h2>
+            </div>
+            <span class="s-time-pill">急救參考</span>
+          </div>
+          <div class="s-body">
+            <div class="grid-2">
+              <div class="card" style="background:#fffbeb;border-color:#f59e0b;">
+                <strong style="font-size:19px;color:#92400e;">1. Firebase 測試出現 HTTP 401 / 403？</strong>
+                <p style="margin:8px 0 0;font-size:16px;color:#78350f;">👉 99% 是 <strong>Rules 忘了按 Publish</strong>！回到 Firebase → Realtime Database → Rules → 貼上規則 → 按藍色 <strong>Publish</strong>。</p>
+              </div>
+              <div class="card" style="background:#ecfdf5;border-color:#10b981;">
+                <strong style="font-size:19px;color:#065f46;">2. GitHub 網址打開顯示 404？</strong>
+                <p style="margin:8px 0 0;font-size:16px;color:#047857;">👉 ① 等夠 <strong>1 分鐘</strong>按 F5；② 檢查檔名<strong>英文大小寫</strong>完全一樣且沒空格；③ 檢查倉庫是否 <strong>Public</strong>。</p>
+              </div>
+              <div class="card" style="background:#f0f9ff;border-color:#0284c7;">
+                <strong style="font-size:19px;color:#0369a1;">3. 存成 .html.txt 打不開？</strong>
+                <p style="margin:8px 0 0;font-size:16px;color:#0c4a6e;">👉 別用記事本！直接貼回手冊步驟三的<strong>「懶人轉存 .html 小工具」</strong>一鍵下載真正的 <code>.html</code> 檔。</p>
+              </div>
+              <div class="card" style="background:#eef2ff;border-color:#4f46e5;">
+                <strong style="font-size:19px;color:#3730a3;">4. 想改題目、字體或顏色點算？</strong>
+                <p style="margin:8px 0 0;font-size:16px;color:#312e81;">👉 <strong>千萬不要自己改 Code！</strong>把 <code>.html</code> 拖回 Gemini，用中文說「把 Q3 改成……」，下載新版覆蓋上載即可！</p>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><span>互動課堂 HTML 工作坊｜導師簡報</span><span>13 / 14</span></div>
+        </section>
+
+        <!-- ==================== SLIDE 14: WRAP-UP & NEXT STEPS ==================== -->
+        <section class="slide" data-title="總結：今日帶走的 3 份成果與 Q&amp;A" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 52%,#064e3b 100%);color:#fff;padding:52px 64px;justify-content:space-between;">
+          <div>
+            <span style="padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.14);color:#6ee7b7;font-size:16px;font-weight:900;">
+              🎉 恭喜各位老師完成工作坊！
+            </span>
+            <h2 style="margin:14px 0 0;font-size:44px;font-weight:900;line-height:1.22;">
+              今日你已經帶走 3 份可立即入班用的教學成果
+            </h2>
+          </div>
+
+          <div class="grid-3" style="gap:20px;">
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);border-radius:20px;padding:22px;">
+              <div style="font-size:38px;">🔥</div>
+              <strong style="font-size:21px;color:#fde68a;display:block;margin:8px 0;">1. 你的永久雲端收集箱</strong>
+              <div style="font-size:16px;color:#e2e8f0;line-height:1.5;">屬於你個人 Gmail 的免費 Firebase——以後教幾多課都不用重設！</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);border-radius:20px;padding:22px;">
+              <div style="font-size:38px;">📱</div>
+              <strong style="font-size:21px;color:#6ee7b7;display:block;margin:8px 0;">2. 第一個互動課堂網址與 QR</strong>
+              <div style="font-size:16px;color:#e2e8f0;line-height:1.5;">收齊全班作答、同儕互評、成長見證卡與小測圖表！</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);border-radius:20px;padding:22px;">
+              <div style="font-size:38px;">⚡</div>
+              <strong style="font-size:21px;color:#7dd3fc;display:block;margin:8px 0;">3. 5 分鐘再做下一課</strong>
+              <div style="font-size:16px;color:#e2e8f0;line-height:1.5;">下次只需做「步驟三 → 上載 GitHub」，5 分鐘即可做出全新一課！</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;">
+            <div style="font-size:22px;font-weight:900;color:#fde68a;">💬 Q&amp;A 交流與個別支援時間</div>
+            <div style="font-size:16px;color:#cbd5e1;">把《圖解實戰手冊》加入書籤，隨時備課隨時用！</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== SPEAKER NOTES DRAWER ==================== -->
+    <div class="notes-drawer" id="notesDrawer">
+      <div style="min-width:135px;">
+        <span style="display:inline-block;background:#4f46e5;color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:900;">🎤 導師講稿備忘</span>
+        <div id="notesTiming" style="margin-top:6px;font-size:12.5px;color:#fde68a;font-weight:800;"></div>
+      </div>
+      <div id="notesBody" style="flex:1;font-size:14.5px;line-height:1.65;color:#f1f5f9;"></div>
+    </div>
+
+    <!-- ==================== PRESENTER CONTROL BAR ==================== -->
+    <footer class="presenter-bar">
+      <div class="p-group">
+        <button class="p-btn" onclick="prevSlide()" title="上一頁 (←)">◀ 上一頁</button>
+        <span class="slide-counter" id="slideCounter">1 / 14</span>
+        <button class="p-btn" onclick="nextSlide()" title="下一頁 (→ 或 Space)">下一頁 ▶</button>
+      </div>
+
+      <div class="p-group">
+        <button id="btnNotes" class="p-btn" onclick="toggleNotes()" title="開關導師講稿 (N)">🎤 導師備忘 (N)</button>
+        <button id="btnTimer" class="p-btn amber" onclick="toggleTimer()" title="開關實作倒數計時器 (T)">⏱️ 計時器 (T)</button>
+        <button class="p-btn emerald" onclick="openQrPopup()" title="投影工作坊手冊 QR Code (Q)">📷 投影手冊 QR (Q)</button>
+        <button class="p-btn" onclick="openGrid()" title="全部簡報縮圖 (G)">📑 頁碼總覽 (G)</button>
+        <button class="p-btn" onclick="toggleFullscreen()" title="全螢幕投影 (F)">🖥️ 全螢幕 (F)</button>
+        <button class="p-btn" onclick="window.print()" title="列印或另存 PDF">🖨️ 匯出 PDF</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== FLOATING COUNTDOWN TIMER ==================== -->
+  <div class="timer-float" id="timerFloat">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:900;color:#fde68a;">⏱️ 工作坊實作倒數</span>
+      <button onclick="toggleTimer()" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;">✕</button>
+    </div>
+    <div id="timerDisplay" style="font-size:42px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0.04em;">10:00</div>
+    <div style="display:flex;gap:5px;justify-content:center;">
+      <button class="p-btn" style="padding:4px 8px;font-size:12px;" onclick="setTimer(5)">5m</button>
+      <button class="p-btn" style="padding:4px 8px;font-size:12px;" onclick="setTimer(10)">10m</button>
+      <button class="p-btn" style="padding:4px 8px;font-size:12px;" onclick="setTimer(15)">15m</button>
+      <button class="p-btn" style="padding:4px 8px;font-size:12px;" onclick="setTimer(20)">20m</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="timerRunBtn" class="p-btn emerald" style="flex:1;justify-content:center;" onclick="toggleTimerRun()">▶ 開始</button>
+      <button class="p-btn" onclick="resetTimer()">↺ 重設</button>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE GRID OVERLAY ==================== -->
+  <div class="overlay-modal" id="gridModal" onclick="if(event.target===this) closeGrid()">
+    <div class="overlay-card">
+      <div style="background:#0f172a;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:17px;">📑 導師簡報總覽（點擊跳頁）</strong>
+        <button class="p-btn" onclick="closeGrid()">✕ 關閉</button>
+      </div>
+      <div class="grid-picker" id="gridPicker"></div>
+    </div>
+  </div>
+
+  <!-- ==================== HANDOUT QR POPUP ==================== -->
+  <div class="overlay-modal" id="qrPopupModal" onclick="if(event.target===this) closeQrPopup()">
+    <div class="overlay-card" style="max-width:560px;">
+      <div style="background:#0f172a;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:17px;">📷 投影工作坊手冊／示範課堂 QR Code</strong>
+        <button class="p-btn" onclick="closeQrPopup()">✕ 關閉</button>
+      </div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;">
+        <div style="width:100%;display:flex;gap:8px;">
+          <input id="tutorQrUrl" type="text" placeholder="貼上你的《實戰手冊》或示範課堂網址 (https://...)"
+                 style="flex:1;padding:10px 12px;border:2px solid #cbd5e1;border-radius:12px;font-size:14px;" />
+          <button class="p-btn emerald" onclick="renderTutorQR()">生成 QR</button>
+        </div>
+        <div id="tutorQrCanvasWrap" style="width:280px;height:280px;border:3px solid #0f172a;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:12px;background:#fff;">
+          <span style="color:#64748b;font-size:14px;font-weight:700;">貼上網址後按「生成 QR」<br>全場老師即時掃碼開啟！</span>
+        </div>
+        <div id="tutorQrLabel" style="font-family:monospace;font-size:13px;color:#334155;word-break:break-all;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SPEAKER NOTES FOR ALL 14 SLIDES ====================
+    const SPEAKER_NOTES = [
+      {
+        timing: "0–2 分鐘 · 開場破冰",
+        text: "歡迎各位老師！問大家一個問題：有冇試過用 AI 整 HTML 互動模擬器，學生玩得好開心，但落堂之後你完全唔知佢哋學咗啲咩？今日呢 75 分鐘，我哋就係要解決呢個痛點！全場唔使寫一行 Code，只需要你平時嘅個人 Gmail，跟住我哋準備好嘅紅圈圖解手冊一步步撳掣，完堂就帶走自己嘅數據互動網頁！"
+      },
+      {
+        timing: "2–5 分鐘 · 建立動機",
+        text: "展示左右對比圖：左邊係傳統單向模擬器，關咗網頁紀錄就無；右邊係今日要做嘅雙向數據課堂。強調關鍵句：「學生所有作答、同儕互評、5 分鐘小測成績，全部會即時存入你自己 Gmail 擁有嘅免費 Firebase 空間，唔使經學校 IT，課後仲可以一鍵下載 CSV！」"
+      },
+      {
+        timing: "5–7 分鐘 · 教學扣連",
+        text: "強調我哋唔係為科技而科技，而係用同一套 5 步流扣緊學校三大支柱：Step 1–2 匿名投影建立「容錯文化」；Step 3 v1→v2 成長卡做到「看得見的成長」；Step 4 五分鐘小測加實時圖表做到「刻意練習」。"
+      },
+      {
+        timing: "7–9 分鐘 · 確認 Gmail 登入",
+        text: "先派發／投影今日路線圖，並請所有老師即刻打開電腦瀏覽器，確認已經登入咗自己嘅【私人 Gmail】（提醒：用私人 @gmail.com 最順，避免學校帳號受 Workspace 權限限制）。強調 4 個工具全部免費。"
+      },
+      {
+        timing: "9–15 分鐘 · 體驗學生視角",
+        text: "按工具列「📷 投影手冊 QR」，先讓全場老師掃碼打開你預先準備嘅示範課堂（同埋今日嘅《零門檻圖解實戰手冊》）。請大家花 3 分鐘當一次學生，試試拖放造句同睇大銀幕即時彈出答案嘅震撼效果！"
+      },
+      {
+        timing: "15–20 分鐘 · 步驟一實作（開 5 分鐘計時器）",
+        text: "正式進入步驟一！打開計時器設 5 分鐘。引導電腦較弱嘅老師：去 Google Drive → 左上角「＋ 新增」→ 新資料夾 → 拖入 1 份工作紙 PDF/Word。冇帶工作紙嘅老師唔使急，叫佢哋直接用手冊起點頁嘅跨科範例就得！"
+      },
+      {
+        timing: "20–28 分鐘 · 步驟二上集（開 8 分鐘計時器）",
+        text: "重點安撫大家：「步驟二係全日唯一似電腦設定嘅一步，但一生人只需做一次！」請大家跟手冊紅圈開 Firebase Project（建議關閉 Google Analytics 快好多）。巡堂重點檢查兩個常見錯誤：① 唔好選錯成 Firestore（要選 Realtime Database）；② 地區一定要選 Singapore (asia-southeast1)。"
+      },
+      {
+        timing: "28–35 分鐘 · 步驟二下集（開 7 分鐘計時器）",
+        text: "最重要嘅兩個提醒：① 入 Rules 頁全選貼上規則之後，【一定要按藍色 Publish】！唔按 Publish 測試一定會出 401/403。② 去齒輪 Project settings → </> 註冊 Web App 後，教大家唔使自己搵 apiKey，直接成段 firebaseConfig 貼落手冊「懶人自動貼上區」！要求大家見到綠色「✅ 連線成功！(200 OK)」先舉手過關。"
+      },
+      {
+        timing: "35–55 分鐘 · 步驟三實作（開 15 分鐘計時器）",
+        text: "最有成功感嘅時間！請大家去手冊步驟三確認上方已顯示綠色「Firebase 設定已自動嵌入」，填好自己科目課題，按綠色「一鍵複製指令」，貼去 Gemini 並附上工作紙。AI 出完 Code 後，示範點樣貼返入手冊下方「💾 懶人轉存 .html 小工具」——強調唔使開記事本，永唔會存錯做 .html.txt！"
+      },
+      {
+        timing: "55–65 分鐘 · 步驟四上線（開 10 分鐘計時器）",
+        text: "最後臨門一腳！帶大家去 github.com（提醒可以直接用 Gmail 註冊／登入），開名為 class-lab 嘅 Public 倉庫，按 uploading an existing file 拖入 .html 檔，去 Settings → Pages 選 main 按 Save。提醒要等 1 分鐘！然後教大家用手冊「3 格自動拼網址器」一鍵整 QR Code，即場用自己手機掃碼試玩！"
+      },
+      {
+        timing: "65–70 分鐘 · 選修介紹（口頭講解為主）",
+        text: "向大家說明：做到步驟四已經 100% 可以入班收數據！步驟五（Cloudflare Workers AI 蘇格拉底導師）係選修加分項，有興趣嘅老師可以課後跟手冊 3 張圖試整，免 API Key、香港唔會被 403 封鎖。"
+      },
+      {
+        timing: "70–73 分鐘 · 課前 2 分鐘秘訣",
+        text: "重點推介教師面板 5 大法寶，特別係「Pause iPads」一鍵鎖屏功能同「Clear Class」課前清空測試數據，等老師真係敢拎入班房用！"
+      },
+      {
+        timing: "73–74 分鐘 · 急救雷達總結",
+        text: "快速重溫最常遇見嘅 4 個問題（Rules Publish / GitHub 404 等 1 分鐘 / 懶人轉存 .html / 搵 Gemini 改網頁唔使自己改 Code），提醒手冊右上角永遠有「🛟 急救站」。"
+      },
+      {
+        timing: "74–75 分鐘 · 掌聲慶祝 ＋ Q&A",
+        text: "俾全場掌聲自己！強調下次做第二課唔使重設 Firebase，直接由步驟三開始 5 分鐘就搞掂！最後留時間幫未完成嘅老師一對一收尾。"
+      }
+    ];
+
+    // ==================== MINI OFFLINE QR ENCODER ====================
+    const MiniQR = (() => {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      function rsGen(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const n = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= gfMul(p[j], EXP[i]); }
+          p = n;
+        }
+        return p;
+      }
+      function rsRem(data, ecLen) {
+        const g = rsGen(ecLen), r = new Uint8Array(ecLen);
+        for (const b of data) {
+          const f = b ^ r[0]; r.copyWithin(0, 1); r[ecLen - 1] = 0;
+          for (let i = 0; i < ecLen; i++) r[i] ^= gfMul(g[i + 1], f);
+        }
+        return r;
+      }
+      const VER_M = [
+        null,
+        [26, 10, 1, 16, 0, 0, []],
+        [44, 16, 1, 28, 0, 0, [6, 18]],
+        [70, 26, 1, 44, 0, 0, [6, 22]],
+        [100, 18, 2, 32, 0, 0, [6, 26]],
+        [134, 24, 2, 43, 0, 0, [6, 30]],
+        [172, 16, 4, 27, 0, 0, [6, 34]],
+        [196, 18, 4, 31, 0, 0, [6, 22, 38]],
+        [242, 22, 2, 38, 2, 39, [6, 24, 42]],
+        [292, 22, 3, 36, 2, 37, [6, 26, 46]],
+        [346, 26, 4, 43, 1, 44, [6, 28, 50]]
+      ];
+      function renderToCanvas(text, pxSize = 250) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = 1;
+        for (; ver <= 10; ver++) {
+          const [, , g1b, g1d, g2b, g2d] = VER_M[ver];
+          if (bytes.length + (ver < 10 ? 2 : 3) <= g1b * g1d + g2b * g2d) break;
+        }
+        if (ver > 10) throw new Error("URL 太長");
+        const [, ecLen, g1b, g1d, g2b, g2d, align] = VER_M[ver];
+        const dataCap = g1b * g1d + g2b * g2d;
+        const bits = [];
+        const push = (v, l) => { for (let i = l - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+        push(0b0100, 4); push(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) push(b, 8);
+        push(0, Math.min(4, dataCap * 8 - bits.length));
+        while (bits.length % 8) bits.push(0);
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; dataCW.push(v); }
+        let pt = 0; while (dataCW.length < dataCap) { dataCW.push(pt ? 0x11 : 0xec); pt ^= 1; }
+        const blocks = []; let off = 0;
+        for (let i = 0; i < g1b; i++) { const d = dataCW.slice(off, off + g1d); off += g1d; blocks.push({ d, e: rsRem(d, ecLen) }); }
+        for (let i = 0; i < g2b; i++) { const d = dataCW.slice(off, off + g2d); off += g2d; blocks.push({ d, e: rsRem(d, ecLen) }); }
+        const allCW = [];
+        for (let i = 0; i < Math.max(g1d, g2d); i++) for (const b of blocks) if (i < b.d.length) allCW.push(b.d[i]);
+        for (let i = 0; i < ecLen; i++) for (const b of blocks) allCW.push(b.e[i]);
+
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setM = (r, c, d, f = false) => { if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = d ? 1 : -1; if (f) isFunc[r][c] = 1; } };
+        const finder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setM(r0 + dr, c0 + dc, dark, true);
+          }
+        };
+        finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+        for (let i = 8; i < size - 8; i++) { setM(6, i, i % 2 === 0, true); setM(i, 6, i % 2 === 0, true); }
+        for (const r of align) for (const c of align) {
+          if ((r <= 8 && c <= 8) || (r <= 8 && c >= size - 9) || (r >= size - 9 && c <= 8)) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setM(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+        }
+        for (let i = 0; i < 9; i++) if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+        for (let i = 0; i < 8; i++) { isFunc[8][size - 1 - i] = 1; isFunc[size - 1 - i][8] = 1; }
+        setM(size - 8, 8, true, true);
+        if (ver >= 7) {
+          let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+          const vb = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) { const bit = Boolean((vb >> i) & 1); setM(size - 11 + (i % 3), Math.floor(i / 3), bit, true); setM(Math.floor(i / 3), size - 11 + (i % 3), bit, true); }
+        }
+        const dBits = []; for (const cw of allCW) for (let b = 7; b >= 0; b--) dBits.push((cw >> b) & 1);
+        let bi = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = (((right + 1) & 2) === 0) ? (size - 1 - vert) : vert;
+            for (let j = 0; j < 2; j++) { const c = right - j; if (!isFunc[r][c]) grid[r][c] = (bi < dBits.length ? dBits[bi++] : 0) ? 1 : -1; }
+          }
+        }
+        const mask = (r, c) => (r + c) % 2 === 0;
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!isFunc[r][c] && mask(r, c)) grid[r][c] = -grid[r][c];
+        const data = 0; let rem = data; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const fb = ((data << 10) | rem) ^ 0x5412;
+        const bAt = i => ((fb >> i) & 1) ? 1 : -1;
+        for (let i = 0; i <= 5; i++) grid[8][i] = bAt(14 - i);
+        grid[8][7] = bAt(8); grid[8][8] = bAt(7); grid[7][8] = bAt(6);
+        for (let i = 9; i < 15; i++) grid[14 - i][8] = bAt(14 - i);
+        for (let i = 0; i < 8; i++) grid[size - 1 - i][8] = bAt(14 - i);
+        for (let i = 8; i < 15; i++) grid[8][size - 15 + i] = bAt(14 - i);
+        grid[size - 8][8] = 1;
+
+        const q = 4, total = size + q * 2, sc = Math.max(2, Math.floor(pxSize / total));
+        const canvas = document.createElement("canvas");
+        canvas.width = total * sc; canvas.height = total * sc;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f172a";
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c] === 1) ctx.fillRect((c + q) * sc, (r + q) * sc, sc, sc);
+        return canvas;
+      }
+      return { renderToCanvas };
+    })();
+
+    // ==================== SLIDE ENGINE ====================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+
+    function fitSlide() {
+      const vp = document.getElementById("stageViewport");
+      const scaler = document.getElementById("slideScaler");
+      const pad = document.body.classList.contains("export-mode") ? 0 : 32;
+      const scale = Math.min((vp.clientWidth - pad) / 1280, (vp.clientHeight - pad) / 720);
+      scaler.style.transform = `scale(${scale})`;
+    }
+
+    function showSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("slideCounter").textContent = `${idx + 1} / ${slides.length}`;
+      const note = SPEAKER_NOTES[idx] || { timing: "", text: "" };
+      document.getElementById("notesTiming").textContent = note.timing;
+      document.getElementById("notesBody").textContent = note.text;
+    }
+
+    function nextSlide() { showSlide(idx + 1); }
+    function prevSlide() { showSlide(idx - 1); }
+
+    function toggleNotes() {
+      const el = document.getElementById("notesDrawer");
+      el.classList.toggle("open");
+      document.getElementById("btnNotes").classList.toggle("active", el.classList.contains("open"));
+      setTimeout(fitSlide, 20);
+    }
+
+    // ==================== COUNTDOWN TIMER ====================
+    let timerSeconds = 600;
+    let timerInitial = 600;
+    let timerHandle = null;
+
+    function toggleTimer() {
+      const el = document.getElementById("timerFloat");
+      el.classList.toggle("open");
+    }
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      const d = document.getElementById("timerDisplay");
+      d.textContent = `${m}:${s}`;
+      d.style.color = timerSeconds <= 30 ? "#fb7185" : "#ffffff";
+    }
+
+    function setTimer(mins) {
+      clearInterval(timerHandle); timerHandle = null;
+      document.getElementById("timerRunBtn").textContent = "▶ 開始";
+      timerInitial = mins * 60; timerSeconds = timerInitial;
+      renderTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timerHandle); timerHandle = null;
+      document.getElementById("timerRunBtn").textContent = "▶ 開始";
+      timerSeconds = timerInitial;
+      renderTimer();
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16); osc.stop(ctx.currentTime + i * 0.16 + 0.46);
+        });
+      } catch {}
+    }
+
+    function toggleTimerRun() {
+      if (timerHandle) {
+        clearInterval(timerHandle); timerHandle = null;
+        document.getElementById("timerRunBtn").textContent = "▶ 繼續";
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerInitial;
+        document.getElementById("timerRunBtn").textContent = "⏸ 暫停";
+        timerHandle = setInterval(() => {
+          timerSeconds--;
+          renderTimer();
+          if (timerSeconds <= 0) {
+            clearInterval(timerHandle); timerHandle = null;
+            document.getElementById("timerRunBtn").textContent = "▶ 開始";
+            playChime();
+          }
+        }, 1000);
+      }
+    }
+
+    // ==================== SLIDE GRID & QR POPUP ====================
+    function openGrid() {
+      const box = document.getElementById("gridPicker");
+      box.innerHTML = slides.map((s, i) => `
+        <button class="grid-item ${i === idx ? 'cur' : ''}" onclick="showSlide(${i}); closeGrid();">
+          <div style="font-size:12px;font-weight:900;color:#4f46e5;">Slide ${i + 1}</div>
+          <div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:4px;">${s.dataset.title || ''}</div>
+        </button>
+      `).join("");
+      document.getElementById("gridModal").classList.add("open");
+    }
+    function closeGrid() { document.getElementById("gridModal").classList.remove("open"); }
+
+    function openQrPopup() { document.getElementById("qrPopupModal").classList.add("open"); }
+    function closeQrPopup() { document.getElementById("qrPopupModal").classList.remove("open"); }
+
+    function renderTutorQR() {
+      const url = document.getElementById("tutorQrUrl").value.trim();
+      if (!url || !url.startsWith("http")) return;
+      localStorage.setItem("tutor_handout_qr_url", url);
+      const wrap = document.getElementById("tutorQrCanvasWrap");
+      wrap.innerHTML = "";
+      wrap.appendChild(MiniQR.renderToCanvas(url, 248));
+      document.getElementById("tutorQrLabel").textContent = url;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    // ==================== KEYBOARD SHORTCUTS ====================
+    window.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); nextSlide(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === "n") toggleNotes();
+      else if (e.key.toLowerCase() === "t") toggleTimer();
+      else if (e.key.toLowerCase() === "g") openGrid();
+      else if (e.key.toLowerCase() === "q") openQrPopup();
+      else if (e.key.toLowerCase() === "f") toggleFullscreen();
+      else if (e.key === "Escape") { closeGrid(); closeQrPopup(); }
+    });
+
+    window.addEventListener("resize", fitSlide);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("export") === "1") {
+        document.body.classList.add("export-mode");
+      }
+      const startSlide = parseInt(params.get("slide") || "1", 10) - 1;
+      showSlide(isNaN(startSlide) ? 0 : startSlide);
+      renderTimer();
+      const savedUrl = localStorage.getItem("tutor_handout_qr_url") || "https://ylk2017.github.io/interactive-html-teacher-workshop/";
+      if (savedUrl) {
+        document.getElementById("tutorQrUrl").value = savedUrl;
+        renderTutorQR();
+      }
+      fitSlide();
+    });
+  </script>
+</body>
+</html>
