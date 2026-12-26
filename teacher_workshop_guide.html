@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動課堂 HTML 工作坊 — 全科教師零門檻圖解實戰手冊</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    a { color: var(--indigo); font-weight: 700; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 13px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    /* ==================== TOP HEADER ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #0ea5e9, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-stat {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-btn-mode {
+      background: #312e81;
+      color: #e0e7ff;
+      border: 1px solid #4f46e5;
+    }
+    .top-btn-mode:hover { background: #3730a3; }
+
+    .top-btn-sos {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .top-btn-sos:hover { background: #fbbf24; }
+
+    .top-btn-lang {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
+    .top-btn-lang:hover { background: #334155; }
+
+    .progress-track {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #818cf8, #38bdf8, #34d399);
+      transition: width 0.35s ease;
+    }
+
+    /* ==================== JOURNEY STEPPER BAR ==================== */
+    .stepper-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .stepper-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .step-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      text-align: left;
+      color: var(--ink-2);
+    }
+
+    .step-tab:hover { border-color: #94a3b8; background: #fff; }
+
+    .step-tab.active {
+      background: #eef2ff;
+      border-color: var(--indigo);
+      color: var(--indigo-dark);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+    }
+
+    .step-tab.completed {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .step-tab.completed.active {
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-dot { background: var(--indigo); color: #fff; }
+    .step-tab.completed .step-dot { background: #10b981; color: #fff; }
+
+    .step-tab-meta { min-width: 0; }
+    .step-tab-label { font-size: 11px; font-weight: 700; opacity: 0.78; display: block; line-height: 1.2; }
+    .step-tab-name { font-size: 13px; font-weight: 800; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ==================== MAIN LAYOUT ==================== */
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .step-panel.hidden-focus { display: none; }
+    .step-panel.done-card { border-color: #34d399; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .panel-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 820px;
+    }
+
+    .step-badge-xl {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .panel-head p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Analogy / Plain Language Callout */
+    .analogy-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border-left: 6px solid var(--indigo);
+      background: #f8fafc;
+      font-size: 15px;
+    }
+    .analogy-box .emoji { font-size: 28px; line-height: 1; flex-shrink: 0; }
+    .analogy-box strong { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--indigo); color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,0.25); }
+    .btn-primary:hover { background: var(--indigo-dark); }
+
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,0.24); }
+    .btn-emerald:hover { background: #047857; }
+
+    .btn-amber { background: #f59e0b; color: #0f172a; box-shadow: 0 4px 12px rgba(245,158,11,0.25); }
+    .btn-amber:hover { background: #fbbf24; }
+
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink-2);
+      border: 2px solid #cbd5e1;
+    }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    .btn-done {
+      background: #f8fafc;
+      color: var(--ink-2);
+      border: 2px solid #cbd5e1;
+    }
+    .btn-done:hover { border-color: #10b981; }
+    .btn-done.is-done {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+
+    .ui-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #e0e7ff;
+      color: #312e81;
+      font-weight: 800;
+      font-size: 0.86em;
+      border: 1px solid #c7d2fe;
+      white-space: nowrap;
+    }
+
+    .ui-pill-green { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .ui-pill-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .ui-pill-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+    /* ==================== HERO & COMPARISON INFOGRAPHIC ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 52%, #0f4c5c 100%);
+      color: #fff;
+      padding: 28px 28px 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h2 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.28;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .hero-banner .hero-sub {
+      margin: 10px 0 0;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .pillar-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+    .pillar-chip .t { font-weight: 800; font-size: 14px; }
+    .pillar-chip .d { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Before vs After Infographic */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+    }
+
+    .compare-card {
+      border-radius: 20px;
+      padding: 20px;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compare-old {
+      background: #fff5f5;
+      border-color: #fecdd3;
+    }
+
+    .compare-new {
+      background: linear-gradient(180deg, #ecfdf5 0%, #f0f9ff 100%);
+      border-color: #34d399;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.12);
+    }
+
+    .compare-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 12px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+
+    .flow-node {
+      flex: 1;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .flow-node .ico {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .flow-arrow {
+      font-size: 18px;
+      font-weight: 900;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Gmail Passport */
+    .gmail-passport {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .passport-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .passport-card .num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .gmail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    /* ==================== INFOGRAPHIC STEP CARDS & UI MOCKUPS ==================== */
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .info-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .circle-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .circle-num.sky { background: var(--sky); }
+    .circle-num.amber { background: var(--amber); }
+    .circle-num.emerald { background: var(--emerald); }
+    .circle-num.teal { background: var(--teal); }
+    .circle-num.purple { background: var(--purple); }
+
+    .info-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    /* Mini Simulated Browser / App Mockup */
+    .ui-mock {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .mock-bar {
+      background: #e2e8f0;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .mock-dots {
+      display: inline-flex;
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .mock-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mock-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-split {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 10px;
+    }
+
+    .mock-sidebar {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mock-nav-item {
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .mock-nav-item.hl {
+      background: #2563eb;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+
+    .click-target {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      position: relative;
+      border: 2px solid #ef4444;
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+
+    .click-target.blue { background: #2563eb; color: #fff; border-color: #facc15; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35); }
+    .click-target.green { background: #16a34a; color: #fff; border-color: #facc15; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35); }
+
+    .tap-tag {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .checkpoint-box {
+      background: #ecfdf5;
+      border: 1.5px dashed #10b981;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    /* Inline Rescue Accordion */
+    details.rescue-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    details.rescue-box summary {
+      font-weight: 800;
+      font-size: 14px;
+      color: #92400e;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.rescue-box summary::-webkit-details-marker { display: none; }
+    details.rescue-box .rescue-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #fcd34d;
+      font-size: 13.5px;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Interactive Tool Panels */
+    .tool-box {
+      border-radius: 20px;
+      padding: 20px;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tool-amber { background: #fffbeb; border-color: #fcd34d; }
+    .tool-indigo { background: #eef2ff; border-color: #c7d2fe; }
+    .tool-emerald { background: #ecfdf5; border-color: #6ee7b7; }
+    .tool-teal { background: #f0fdfa; border-color: #5eead4; }
+    .tool-dark { background: #0f172a; border-color: #334155; color: #f8fafc; }
+
+    .code-pre {
+      margin: 0;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    /* Form Grid */
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--indigo);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    /* Subject Gallery */
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .subj-btn {
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--ink-2);
+      border: 2px solid #e2e8f0;
+    }
+    .subj-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo-dark);
+    }
+
+    /* Interactive Checklist in Step 6 */
+    .precheck-card {
+      background: #faf5ff;
+      border: 2px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .precheck-card.checked {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+
+    /* Bottom Step Footer Navigation */
+    .panel-footer {
+      padding: 16px 26px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* QR Box */
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #a7f3d0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: inset 0 2px 6px rgba(15,23,42,0.05);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .toast.hidden { display: none; }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .split-12 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .hero-top, .compare-grid, .split-12, .info-grid-3, .info-grid-2, .passport-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-3, .form-grid-2, .check-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel-head, .panel-body, .panel-footer { padding: 18px; }
+      .hero-banner h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🚀</div>
+        <div>
+          <h1 data-zh="互動課堂 HTML 工作坊：零門檻圖解實戰手冊"
+              data-bi="互動課堂 HTML 工作坊：圖解實戰手冊｜Interactive Classroom HTML Workshop">
+            互動課堂 HTML 工作坊：零門檻圖解實戰手冊
+          </h1>
+          <p data-zh="用你自己的 Gmail 收集全班實時學習數據 · 零編程 · 75 分鐘即場帶走成品"
+             data-bi="用你自己的 Gmail 收集全班學習數據｜Collect Live Student Data with Your Own Gmail · No-Code · 75 Mins">
+            用你自己的 Gmail 收集全班實時學習數據 · 零編程 · 75 分鐘即場帶走成品
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-stat">
+          <span style="color:#34d399;">✓</span>
+          <span id="progressSummaryText">完成進度：0 / 6 步</span>
+        </div>
+
+        <button id="viewModeBtn" onclick="toggleViewMode()" class="top-btn top-btn-mode">
+          📖 <span id="viewModeText">一步步專注模式</span>
+        </button>
+
+        <button onclick="openModal('faqModal')" class="top-btn top-btn-sos">
+          🛟 <span data-zh="急救站" data-bi="急救站｜FAQ">急救站</span>
+        </button>
+
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="top-btn top-btn-lang">
+          🌐 繁體中文
+        </button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="topProgressBar" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ==================== VISUAL JOURNEY STEPPER ==================== -->
+  <nav class="stepper-wrap" aria-label="Workshop Steps">
+    <div class="stepper-inner" id="journeyStepper">
+      <button class="step-tab active" data-step="0" onclick="goToStep(0)">
+        <span class="step-dot">★</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="0–10 分鐘" data-bi="0–10 min">0–10 分鐘</span>
+          <span class="step-tab-name" data-zh="起點與準備" data-bi="起點｜Start">起點與準備</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="1" onclick="goToStep(1)">
+        <span class="step-dot" id="dot1">1</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="必做 · 10 分鐘" data-bi="Core · 10m">必做 · 10 分鐘</span>
+          <span class="step-tab-name" data-zh="Drive 教材庫" data-bi="Drive 資料夾">Drive 教材庫</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="2" onclick="goToStep(2)">
+        <span class="step-dot" id="dot2">2</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="必做 · 15 分鐘" data-bi="Core · 15m">必做 · 15 分鐘</span>
+          <span class="step-tab-name" data-zh="Firebase 數據箱" data-bi="Firebase 同步">Firebase 數據箱</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="3" onclick="goToStep(3)">
+        <span class="step-dot" id="dot3">3</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="必做 · 20 分鐘" data-bi="Core · 20m">必做 · 20 分鐘</span>
+          <span class="step-tab-name" data-zh="AI 生成 HTML" data-bi="AI 生成 HTML">AI 生成 HTML</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="4" onclick="goToStep(4)">
+        <span class="step-dot" id="dot4">4</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="必做 · 10 分鐘" data-bi="Core · 10m">必做 · 10 分鐘</span>
+          <span class="step-tab-name" data-zh="上線與 QR Code" data-bi="Host &amp; QR">上線與 QR Code</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="5" onclick="goToStep(5)">
+        <span class="step-dot" id="dot5">5</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="✨ 選修進階" data-bi="✨ Optional">✨ 選修進階</span>
+          <span class="step-tab-name" data-zh="免費 AI 導師" data-bi="AI Coach">免費 AI 導師</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="6" onclick="goToStep(6)">
+        <span class="step-dot" id="dot6">6</span>
+        <span class="step-tab-meta">
+          <span class="step-tab-label" data-zh="課前 2 分鐘" data-bi="2-Min Check">課前 2 分鐘</span>
+          <span class="step-tab-name" data-zh="零失誤清單" data-bi="Checklist">零失誤清單</span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 0: BIG PICTURE, WHY DATA > SIMULATION, GMAIL PASSPORT & GALLERY     -->
+    <!-- ========================================================================= -->
+    <section id="panel0" class="step-panel" data-panel="0">
+      <div class="panel-body" style="padding:20px;">
+
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <span class="hero-tag"
+                    data-zh="✨ 零電腦基礎也做到 · 全科適用 · 用自己 Gmail 即可開始"
+                    data-bi="✨ 零電腦基礎也做到｜Beginner-Friendly · All Subjects · Just Your Own Gmail">
+                ✨ 零電腦基礎也做到 · 全科適用 · 用自己 Gmail 即可開始
+              </span>
+              <h2 data-zh="不只是靜態模擬器！把工作紙變成能「即時收回全班學習數據」的 iPad 互動課堂"
+                  data-bi="不只是模擬器！打造能收回學生數據的互動課堂｜Beyond Static Simulations: Collect Real-Time Student Learning Data!">
+                不只是靜態模擬器！把工作紙變成能「即時收回全班學習數據」的 iPad 互動課堂
+              </h2>
+              <p class="hero-sub"
+                 data-zh="很多老師試過用 AI 整 HTML 模擬器，但學生玩完就完，老師完全看不到誰答對、誰答錯。今天只需用你自己的 Gmail 帳號，跟著紅圈圖解做 4 個免費步驟，你就能把全班作答、同儕互評和小測圖表即時收進自己的電腦！"
+                 data-bi="用你自己的 Gmail 帳號，跟著圖解 4 步即可即時收回學生作答、同儕牆與小測數據。｜Normal HTML simulations can't send student answers back. Today, using just your own Gmail, follow 4 visual steps to collect live answers, peer reviews, and quiz analytics!">
+                很多老師試過用 AI 整 HTML 模擬器，但學生玩完就完，老師完全看不到誰答對、誰答錯。今天只需用你自己的 Gmail 帳號，跟著紅圈圖解做 4 個免費步驟，你就能把全班作答、同儕互評和小測圖表即時收進自己的電腦！
+              </p>
+            </div>
+            <div class="pillars-grid">
+              <div class="pillar-chip">
+                <div class="t" style="color:#fde68a;" data-zh="🌱 支柱一：容錯文化" data-bi="🌱 容錯文化｜Embracing Mistakes">🌱 支柱一：容錯文化</div>
+                <div class="d" data-zh="第一輪探索作答 ＋ 匿名投影討論錯處" data-bi="第一輪探索 ＋ 匿名投影｜Round 1 Discovery + Anonymous Projection">第一輪探索作答 ＋ 匿名投影討論錯處</div>
+              </div>
+              <div class="pillar-chip">
+                <div class="t" style="color:#6ee7b7;" data-zh="📈 支柱二：看得見的成長" data-bi="📈 看得見的成長｜Visible Growth">📈 支柱二：看得見的成長</div>
+                <div class="d" data-zh="由初稿修正到定稿 (v1→v2) ＋ 成長見證卡" data-bi="確認／修正 (v1→v2) ＋ 成長卡｜Revise v1→v2 + Visible Growth Card">由初稿修正到定稿 (v1→v2) ＋ 成長見證卡</div>
+              </div>
+              <div class="pillar-chip">
+                <div class="t" style="color:#7dd3fc;" data-zh="🎯 支柱三：刻意練習" data-bi="🎯 刻意練習｜Deliberate Practice">🎯 支柱三：刻意練習</div>
+                <div class="d" data-zh="5 分鐘個人小測 ＋ 全班實時準確率長條圖" data-bi="5 分鐘小測 ＋ 準確率圖表｜5-Min Quiz + Live Accuracy Chart">5 分鐘個人小測 ＋ 全班實時準確率長條圖</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUAL INFOGRAPHIC: STATIC SIMULATION VS LIVE DATA HTML -->
+        <div class="compare-grid">
+          <div class="compare-card compare-old">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:16px;color:#9f1239;" data-zh="❌ 以前：普通 HTML 模擬器（單向）" data-bi="❌ 以前：普通模擬器｜Before: Static Simulation">❌ 以前：普通 HTML 模擬器（單向）</strong>
+              <span class="badge-status" style="background:#ffe4e6;color:#9f1239;">收唔到數據</span>
+            </div>
+            <div class="compare-flow">
+              <div class="flow-node"><span class="ico">📱</span>學生 iPad<br>自己玩模擬</div>
+              <div class="flow-arrow">➜</div>
+              <div class="flow-node"><span class="ico">💨</span>關掉網頁<br>紀錄立即消失</div>
+              <div class="flow-arrow">➜</div>
+              <div class="flow-node"><span class="ico">🤷</span>老師看不到<br>誰懂誰不懂</div>
+            </div>
+            <div style="font-size:13.5px;color:#881337;">
+              只能當「教具示範」，學生有否認真思考、全班哪條題目最多人錯，老師無法即時掌握。
+            </div>
+          </div>
+
+          <div class="compare-card compare-new">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:16px;color:#065f46;" data-zh="✅ 今日目標：聯網互動課堂 HTML（雙向數據）" data-bi="✅ 今日目標：雙向數據課堂｜Today: Live Data-Collecting HTML">✅ 今日目標：聯網互動課堂 HTML（雙向數據）</strong>
+              <span class="badge-status" style="background:#d1fae5;color:#065f46;">即時收回全班答案！</span>
+            </div>
+            <div class="compare-flow">
+              <div class="flow-node"><span class="ico">📷</span>學生掃 QR<br>iPad 提交答案</div>
+              <div class="flow-arrow" style="color:#059669;">➜</div>
+              <div class="flow-node"><span class="ico">🔥</span>自動存入你的<br><strong>Gmail Firebase</strong></div>
+              <div class="flow-arrow" style="color:#059669;">➜</div>
+              <div class="flow-node"><span class="ico">📊</span>老師即時看<br>同儕牆＋錯題圖＋CSV</div>
+            </div>
+            <div style="font-size:13.5px;color:#065f46;">
+              全班數據 100% 存在<strong>你自己 Gmail 擁有的免費空間</strong>，課堂上即時匿名投影討論，課後一鍵下載 CSV 存檔！
+            </div>
+          </div>
+        </div>
+
+        <!-- ONE GMAIL PASSPORT INFOGRAPHIC -->
+        <div class="gmail-passport">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h3 style="margin:0;font-size:17px;font-weight:900;color:#1e1b4b;"
+                  data-zh="🪪 零門檻準備護照：只需準備你平時的 1 個 Gmail 帳號！"
+                  data-bi="🪪 準備護照：只需 1 個 Gmail 帳號｜One-Gmail Passport: Everything Uses Your Own Gmail">
+                🪪 零門檻準備護照：只需準備你平時的 1 個 Gmail 帳號！
+              </h3>
+              <p style="margin:3px 0 0;font-size:13.5px;color:#475569;">
+                全部 4 個工具都是<strong>免費</strong>、<strong>免裝軟件</strong>、用瀏覽器打開即可！電腦不熟也完全不怕：
+              </p>
+            </div>
+            <span class="gmail-pill" style="font-size:13px;padding:6px 14px;">✉️ 請先在瀏覽器登入你的 Gmail</span>
+          </div>
+
+          <div class="passport-grid">
+            <div class="passport-card">
+              <span class="num">步驟 1 · 10 分鐘</span>
+              <div style="font-size:24px;">📁 Google Drive</div>
+              <span class="gmail-pill">用 Gmail 登入</span>
+              <div style="font-size:13px;color:var(--ink-2);">放 1–3 份你現有的工作紙或 PDF，讓 AI 直接讀教材。</div>
+            </div>
+            <div class="passport-card">
+              <span class="num">步驟 2 · 15 分鐘</span>
+              <div style="font-size:24px;">🔥 Firebase</div>
+              <span class="gmail-pill">用同一個 Gmail</span>
+              <div style="font-size:13px;color:var(--ink-2);">Google 官方免費「學生答案收集箱」，<strong>一生只需開一次！</strong></div>
+            </div>
+            <div class="passport-card">
+              <span class="num">步驟 3 · 20 分鐘</span>
+              <div style="font-size:24px;">✨ Gemini AI</div>
+              <span class="gmail-pill">用同一個 Gmail</span>
+              <div style="font-size:13px;color:var(--ink-2);">貼上本頁自動產生的指令，1 分鐘幫你寫好整個互動網頁。</div>
+            </div>
+            <div class="passport-card">
+              <span class="num">步驟 4 · 10 分鐘</span>
+              <div style="font-size:24px;">🐙 GitHub Pages</div>
+              <span class="gmail-pill">用 Gmail 註冊/登入</span>
+              <div style="font-size:13px;color:var(--ink-2);">把 HTML 拖上去變成免費網址，即時產生 QR Code 給學生掃！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CROSS-SUBJECT INSPIRATION GALLERY -->
+        <div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h3 style="margin:0;font-size:17px;font-weight:900;"
+                  data-zh="💡 先看靈感：你的科目可以怎樣用這套 5 步框架？"
+                  data-bi="💡 跨科靈感範例｜Cross-Subject Inspiration Gallery">
+                💡 先看靈感：你的科目可以怎樣用這套 5 步框架？
+              </h3>
+              <p style="margin:3px 0 0;font-size:13.5px;color:var(--muted);">
+                點選你的任教科目看看例子，按「一鍵套用」可直接幫你填好步驟三！
+              </p>
+            </div>
+          </div>
+          <div id="subjectTabs" class="subject-tabs"></div>
+          <div id="subjectPreviewCard" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;padding:16px;"></div>
+        </div>
+
+      </div>
+
+      <div class="panel-footer">
+        <span style="font-size:13.5px;color:var(--muted);font-weight:700;">💡 準備好你的 Gmail 了嗎？我們從最簡單的步驟一開始！</span>
+        <button onclick="goToStep(1)" class="btn btn-primary">
+          開始步驟一：整理 Google Drive 教材庫 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 1: GOOGLE DRIVE CONTENT DATABASE                                    -->
+    <!-- ========================================================================= -->
+    <section id="panel1" class="step-panel" data-panel="1">
+      <div class="panel-head" style="background:linear-gradient(90deg,#f0f9ff 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#e0f2fe;color:#0369a1;">1</div>
+          <div>
+            <h2 data-zh="步驟一：整理你的 Google Drive 教學資料夾（約 10 分鐘）"
+                data-bi="步驟一：整理 Google Drive 教材夾｜Step 1: Prepare Your Google Drive Materials Folder">
+              步驟一：整理你的 Google Drive 教學資料夾（約 10 分鐘）
+            </h2>
+            <p data-zh="完全不用重新打字！把現成的工作紙或簡報放入 1 個資料夾，稍後 AI 就會照著你的校本教材出題。"
+               data-bi="不用重打！放進現有工作紙即可｜No retyping needed — drop your existing worksheets or slides into one folder.">
+              完全不用重新打字！把現成的工作紙或簡報放入 1 個資料夾，稍後 AI 就會照著你的校本教材出題。
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn1" onclick="toggleStepDone(1)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <div class="analogy-box" style="border-left-color:var(--sky);background:#f0f9ff;">
+          <span class="emoji">🗂️</span>
+          <div>
+            <strong>白話解說：</strong>這一步就像「影印好 2 張工作紙放進膠文件袋」交給助教。待會 AI 助教會直接打開這個資料夾，幫你把紙本工作紙變成 iPad 互動網頁！
+          </div>
+        </div>
+
+        <!-- 3-PANEL VISUAL INFOGRAPHIC -->
+        <div class="info-grid-3">
+          <!-- Card 1 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num sky">1</span>
+              <h3>打開 Google Drive 建新資料夾</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">
+                <span class="mock-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span>
+                drive.google.com
+              </div>
+              <div class="mock-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span class="click-target">➕ 新增 (New) <span class="tap-tag">①按這</span></span>
+                  <span style="font-size:11px;color:#64748b;">用 Gmail 登入</span>
+                </div>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;">
+                  <div style="background:#dbeafe;color:#1e40af;padding:5px 8px;border-radius:7px;font-weight:800;">📁 新資料夾 (New folder) <span class="tap-tag">②按這</span></div>
+                  <div style="color:#94a3b8;padding:3px 8px;">📄 上載檔案</div>
+                </div>
+                <div style="background:#f1f5f9;border-radius:8px;padding:7px 9px;font-weight:700;color:#0f172a;">
+                  命名範例：<code>F2_Science_Materials</code>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+              先按下方按鈕打開 Google Drive，按左上角 <span class="ui-pill">＋ 新增</span> → <span class="ui-pill">新資料夾</span>，起一個簡單易記的名字。
+            </p>
+            <a href="https://drive.google.com/" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">
+              🔗 新分頁打開 Google Drive ↗
+            </a>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num sky">2</span>
+              <h3>拖入 1–3 份該課核心教材</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">
+                <span class="mock-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span>
+                📁 F2_Science_Materials
+              </div>
+              <div class="mock-body">
+                <div style="border:2px dashed #38bdf8;background:#f0f9ff;border-radius:10px;padding:12px;text-align:center;">
+                  <div style="font-size:22px;">📄 📊 📑</div>
+                  <div style="font-weight:800;color:#0369a1;margin-top:4px;">直接把檔案由桌面「拖拉」進來！</div>
+                  <div style="font-size:11px;color:#475569;margin-top:4px;">支援：Word · PDF · PowerPoint · Google Docs</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;">
+                  <span class="ui-pill ui-pill-blue">✓ 工作紙 PDF</span>
+                  <span class="ui-pill ui-pill-blue">✓ 簡報 PPT</span>
+                  <span class="ui-pill ui-pill-blue">✓ 常見錯處筆記</span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+              建議只放<strong>今課相關的 1–3 份檔案</strong>（不要放整個學期的 50 份檔案），資料愈聚焦，AI 做出來的題目愈準確！
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num sky">3</span>
+              <h3>在這裡記下資料夾名稱</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">
+                <span class="mock-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span>
+                自動同步到步驟三
+              </div>
+              <div class="mock-body">
+                <label style="font-size:12px;font-weight:800;color:#0369a1;">把你剛才建立的資料夾名稱填在下面：</label>
+                <input id="step1DriveQuickInput" type="text" oninput="syncDriveFromStep1()"
+                       placeholder="例如：F2_Science_Materials" />
+                <div style="font-size:11.5px;color:#059669;font-weight:700;">
+                  ✨ 填好這裡會自動帶入步驟三，不用重打！
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+              若今天工作坊現場手邊沒有工作紙也沒關係！可以先留空或使用剛才「跨科靈感」的範例課題練習。
+            </p>
+          </div>
+        </div>
+
+        <div class="checkpoint-box">
+          <span style="font-size:20px;">✅</span>
+          <span>完成標誌（Checkpoint）：你的 Google Drive 裡已見到剛建立的資料夾，並且裡面放了 1–3 份該課教材（或已決定今天試用的範例課題）。</span>
+        </div>
+
+        <details class="rescue-box">
+          <summary>😅 卡關點算？（點擊展開步驟一常見小問題）<span>▼</span></summary>
+          <div class="rescue-content">
+            <div><strong>Q：我的學校 Google 帳號被校方限制不能連 Gemini 怎麼辦？</strong><br>建議今天工作坊先用<strong>個人私人 Gmail</strong>（<code>@gmail.com</code>）登入 Google Drive、Firebase 和 Gemini，最順暢、完全沒有權限阻擋！</div>
+            <div><strong>Q：我只有紙本工作紙，沒有電腦檔怎麼辦？</strong><br>用手機拍一張清晰照片，上載到該資料夾（或在步驟三直接貼圖片進 Gemini），AI 一樣看得懂！</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(0)" class="btn btn-outline">← 返回起點簡介</button>
+        <button onclick="completeAndNext(1, 2)" class="btn btn-primary">標記步驟一完成，前往步驟二（Firebase）→</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 2: FREE FIREBASE REALTIME DATABASE                                  -->
+    <!-- ========================================================================= -->
+    <section id="panel2" class="step-panel" data-panel="2">
+      <div class="panel-head" style="background:linear-gradient(90deg,#fffbeb 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#fef3c7;color:#b45309;">2</div>
+          <div>
+            <h2 data-zh="步驟二：5 分鐘建立你的專屬免費「學生答案收集箱」Firebase"
+                data-bi="步驟二：建立專屬 Firebase 收集箱｜Step 2: Set Up Your Own Free Firebase Database (Once Forever!)">
+              步驟二：5 分鐘建立你的專屬免費「學生答案收集箱」Firebase
+            </h2>
+            <p data-zh="這一步是讓網頁能「收回學生數據」的關鍵！用你自己的 Gmail 登入，一生只需做這一次，以後所有課堂永久共用！"
+               data-bi="收回學生數據的關鍵！用 Gmail 登入，設定一次永久通用｜The magic step that collects student data! Sign in with your Gmail once, reuse forever.">
+              這一步是讓網頁能「收回學生數據」的關鍵！用你自己的 Gmail 登入，一生只需做這一次，以後所有課堂永久共用！
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn2" onclick="toggleStepDone(2)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <div class="analogy-box" style="border-left-color:var(--amber);background:#fffbeb;">
+          <span class="emoji">📬</span>
+          <div>
+            <strong>放心！你完全不需要懂程式：</strong>Firebase 是 Google 官方免費服務。請把它當成你在郵局開一個「免費專屬信箱」——只需跟著以下 <strong>5 張紅圈圖解</strong>按按鈕，最後把信箱地址貼到下方「懶人解析器」就完成！
+          </div>
+        </div>
+
+        <!-- TOP QUICK LAUNCH BAR -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:16px;padding:14px 18px;">
+          <div style="font-weight:800;color:#78350f;font-size:14.5px;">
+            👉 第一動作：先按右方按鈕打開 Firebase，用你的 <strong>Gmail</strong> 登入！
+          </div>
+          <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" class="btn btn-amber">
+            🔥 新分頁打開 Firebase 主控台 ↗
+          </a>
+        </div>
+
+        <!-- 5 VISUAL ANNOTATED UI MOCKUP CARDS -->
+        <div class="info-grid-3">
+          <!-- Sub-step 2.1 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num amber">1</span>
+              <h3>建立新專案 (Create Project)</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">console.firebase.google.com</div>
+              <div class="mock-body">
+                <span class="click-target blue">➕ Create a project <span class="tap-tag">①按這</span></span>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px;">
+                  專案名稱填：<code>my-class-sync</code> → 按 <strong>Continue</strong>
+                </div>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px;display:flex;align-items:center;justify-content:space-between;">
+                  <span>Google Analytics</span>
+                  <span style="background:#cbd5e1;color:#334155;padding:2px 8px;border-radius:999px;font-weight:800;">⚪ 關閉 (可選)</span>
+                </div>
+                <span class="click-target blue" style="width:fit-content;">Create project <span class="tap-tag">②等30秒</span></span>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              見到「Your project is ready」後，按 <span class="ui-pill">Continue</span> 進入主頁。
+            </p>
+          </div>
+
+          <!-- Sub-step 2.2 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num amber">2</span>
+              <h3>開啟 Realtime Database</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">Firebase 左邊選單</div>
+              <div class="mock-body">
+                <div class="mock-split">
+                  <div class="mock-sidebar">
+                    <div class="mock-nav-item">🏠 Overview</div>
+                    <div class="mock-nav-item" style="color:#fde68a;">▼ Build <span class="tap-tag">①</span></div>
+                    <div class="mock-nav-item hl">⚡ Realtime Database <span class="tap-tag">②</span></div>
+                    <div class="mock-nav-item" style="opacity:0.5;">Firestore (勿選)</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <span class="click-target blue">Create Database <span class="tap-tag">③</span></span>
+                    <div style="background:#fef3c7;padding:5px 7px;border-radius:7px;font-weight:800;color:#92400e;">
+                      🌏 地區必選：<br>Singapore (asia-southeast1)
+                    </div>
+                    <div style="background:#ecfdf5;padding:5px 7px;border-radius:7px;font-weight:800;color:#065f46;">
+                      🔘 選 Start in test mode → Enable
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              ⚠️ 注意不要選錯成 Firestore！要選 <strong>Realtime Database</strong>，地區選 <strong>Singapore</strong>（香港連線最快）。
+            </p>
+          </div>
+
+          <!-- Sub-step 2.3 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num amber">3</span>
+              <h3>設定永久規則（防 30 天過期！）</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">Realtime Database 頂部分頁</div>
+              <div class="mock-body">
+                <div style="display:flex;gap:8px;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;">
+                  <span style="padding:3px 8px;color:#64748b;font-weight:700;">Data</span>
+                  <span class="click-target" style="padding:2px 8px;">Rules <span class="tap-tag">①點這頁</span></span>
+                  <span style="padding:3px 8px;color:#64748b;">Backups</span>
+                </div>
+                <div style="background:#0f172a;color:#6ee7b7;border-radius:8px;padding:8px;font-family:monospace;font-size:10.5px;">
+                  { "rules": { "lessons": { ".read": true, ".write": true } } }
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <button onclick="copyFirebaseRules()" class="btn btn-emerald" style="min-height:34px;padding:5px 10px;font-size:12px;">
+                    📋 ②一鍵複製規則
+                  </button>
+                  <span class="click-target blue" style="padding:4px 9px;">Publish <span class="tap-tag">③必按!</span></span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              點 <span class="ui-pill">Rules</span> → 把框內原有文字<strong>全選刪除</strong> → 貼上規則 → <strong>一定要按藍色 Publish！</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid-2">
+          <!-- Sub-step 2.4 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num amber">4</span>
+              <h3>複製資料庫網址 (Database URL)</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">切回 Data 分頁</div>
+              <div class="mock-body">
+                <div style="display:flex;gap:8px;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;">
+                  <span class="click-target" style="padding:2px 8px;">Data <span class="tap-tag">①切回這</span></span>
+                  <span style="padding:3px 8px;color:#64748b;">Rules</span>
+                </div>
+                <div style="background:#fff;border:2px solid #ef4444;border-radius:9px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span style="font-family:monospace;font-size:11px;color:#1e40af;word-break:break-all;">
+                    🔗 https://my-class-sync-default-rtdb.asia-southeast1.firebasedatabase.app
+                  </span>
+                  <span class="tap-tag" style="flex-shrink:0;">②複製這條網址</span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+              滑鼠移到網址旁邊會出現「複製圖示」，按一下即可複製，並貼到下方黃框第一格！
+            </p>
+          </div>
+
+          <!-- Sub-step 2.5 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num amber">5</span>
+              <h3>登記網頁並複製設定碼 (Web App Config)</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">左上角齒輪 ⚙️ Project settings</div>
+              <div class="mock-body">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <span class="click-target" style="padding:3px 8px;">⚙️ 齒輪 → Project settings <span class="tap-tag">①</span></span>
+                  <span>➜ 拉到最底 <strong>Your apps</strong> ➜</span>
+                  <span class="click-target blue" style="padding:3px 9px;">&lt;/&gt; <span class="tap-tag">②按這個符號</span></span>
+                </div>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px;font-size:11.5px;">
+                  ③ 輸入隨意名稱（如 <code>class-app</code>）→ 按 <strong>Register app</strong> → 見到 <code>const firebaseConfig = { ... }</code> 時，按右上角 <strong>Copy</strong> 把整段複製！
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+              🎉 <strong>不用自己找 apiKey！</strong>把整段程式碼貼到下面「懶人一鍵貼上區」，系統自動幫你抽出來！
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SMART PARSER + CONNECTION TESTER -->
+        <div class="tool-box tool-amber">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h3 style="margin:0;font-size:17px;font-weight:900;color:#78350f;">
+                🪄 電腦新手救星：Firebase 懶人自動貼上區 ＋ 實時連線測試
+              </h3>
+              <p style="margin:3px 0 0;font-size:13px;color:#92400e;">
+                把第 5 步複製的整段 <code>firebaseConfig</code> 貼進下面大框，系統會自動幫你填妥 3 格並帶入步驟三！
+              </p>
+            </div>
+            <span id="fbTestBadge" class="badge-status" style="background:#fff;border:1.5px solid #f59e0b;color:#92400e;">
+              ⏳ 尚未測試連線
+            </span>
+          </div>
+
+          <div style="background:#fff;border:2px dashed #f59e0b;border-radius:16px;padding:14px;">
+            <label style="display:block;font-size:13px;font-weight:900;color:#b45309;margin-bottom:6px;">
+              ✨ 懶人入口：把 Firebase 給你的整段 <code>const firebaseConfig = { ... }</code> 直接貼在這裡（貼上即自動拆分！）
+            </label>
+            <textarea id="fbRawPasteBox" rows="4" oninput="parseFirebaseConfigPaste()"
+                      placeholder="把整段 const firebaseConfig = { apiKey: &quot;AIza...&quot;, databaseURL: &quot;https://...&quot;, appId: &quot;1:...&quot; }; 直接貼在這裡..."></textarea>
+            <div id="fbParseMsg" style="margin-top:6px;font-size:12.5px;font-weight:800;color:#059669;min-height:18px;"></div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label>1. Database URL（必填，https:// 開頭）</label>
+              <input id="fbDbUrlInput" oninput="saveTeacherConfigAndRefreshPrompt()" type="text"
+                     placeholder="https://my-class-sync-default-rtdb.asia-southeast1.firebasedatabase.app"
+                     style="font-family:monospace;font-size:12.5px;" />
+            </div>
+            <div class="field">
+              <label>2. apiKey（自動抽出或手動貼上）</label>
+              <input id="fbApiKeyInput" oninput="saveTeacherConfigAndRefreshPrompt()" type="text"
+                     placeholder="AIzaSy..."
+                     style="font-family:monospace;font-size:12.5px;" />
+            </div>
+            <div class="field">
+              <label>3. appId（自動抽出或手動貼上）</label>
+              <input id="fbAppIdInput" oninput="saveTeacherConfigAndRefreshPrompt()" type="text"
+                     placeholder="1:1234567890:web:abcdef..."
+                     style="font-family:monospace;font-size:12.5px;" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <button onclick="testTeacherFirebase()" class="btn btn-amber" style="min-width:260px;">
+              ⚡ 立即測試我的 Firebase 收集箱連線
+            </button>
+            <span style="font-size:12.5px;color:#92400e;font-weight:700;">
+              🔒 安心提示：資料只暫存在你這台電腦的瀏覽器內，不會傳給其他人。
+            </span>
+          </div>
+        </div>
+
+        <div class="checkpoint-box">
+          <span style="font-size:20px;">✅</span>
+          <span>完成標誌（Checkpoint）：上方按鈕測試顯示綠色 <strong>「✅ 連線成功！(200 OK)」</strong>，且 3 個欄位都已填好！</span>
+        </div>
+
+        <details class="rescue-box">
+          <summary>😅 卡關點算？（測試出現 HTTP 401 / 403 或找不到按鈕？）<span>▼</span></summary>
+          <div class="rescue-content">
+            <div><strong>❌ 測試出現 HTTP 401 / 403：</strong>幾乎 100% 是忘了在第 3 格按 <strong>Publish</strong>！請回 Firebase → Realtime Database → <strong>Rules</strong> → 貼上規則 → 按藍色 <strong>Publish</strong>，等 3 秒再測一次即成功！</div>
+            <div><strong>❌ 懶人貼上沒有抽出 Database URL：</strong>有時 Firebase 的 <code>firebaseConfig</code> 裡不含 <code>databaseURL</code>，不用怕！按第 4 格圖解切回 <strong>Data</strong> 分頁，複製頂部 <code>https://...firebasedatabase.app</code> 手動貼到第 1 格即可！</div>
+            <div><strong>❌ 找不到 &lt;/&gt; 圖示：</strong>按左上角 <strong>Project Overview</strong> 旁邊的小齒輪 ⚙️ → 選 <strong>Project settings</strong> → 往下滑到底就會見到三個圓形圖示（iOS / Android / <strong>&lt;/&gt;</strong>）。</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(1)" class="btn btn-outline">← 上一步：Drive 教材庫</button>
+        <button onclick="completeAndNext(2, 3)" class="btn btn-primary">標記步驟二完成，前往步驟三（AI 生成 HTML）→</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 3: INTERACTIVE AI PROMPT GENERATOR + ONE-CLICK HTML SAVER           -->
+    <!-- ========================================================================= -->
+    <section id="panel3" class="step-panel" data-panel="3">
+      <div class="panel-head" style="background:linear-gradient(90deg,#eef2ff 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#e0e7ff;color:#3730a3;">3</div>
+          <div>
+            <h2 data-zh="步驟三：一鍵產生專屬指令 → 讓 AI 幫你寫出完整互動課堂 HTML！"
+                data-bi="步驟三：AI 一鍵生成 HTML｜Step 3: One-Click AI Prompt Generator &amp; Instant HTML Saver">
+              步驟三：一鍵產生專屬指令 → 讓 AI 幫你寫出完整互動課堂 HTML！
+            </h2>
+            <p data-zh="免寫一行程式碼！填寫左邊表格 → 按綠色複製按鈕 → 貼進 Gemini → 下載成 .html 檔！"
+               data-bi="填表、複製、貼去 Gemini 即可獲得 .html 檔｜Fill the form, copy the prompt, paste into Gemini, and save your .html file!">
+              免寫一行程式碼！填寫左邊表格 → 按綠色複製按鈕 → 貼進 Gemini → 下載成 .html 檔！
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn3" onclick="toggleStepDone(3)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- VISUAL 4-STEP MINI FLOWCHART -->
+        <div class="compare-flow" style="background:#eef2ff;border:1.5px solid #c7d2fe;padding:16px;">
+          <div class="flow-node"><span class="ico">📝</span>① 填寫下方課題<br><span style="font-weight:600;color:#475569;">自動嵌入 Firebase</span></div>
+          <div class="flow-arrow" style="color:var(--indigo);">➜</div>
+          <div class="flow-node"><span class="ico">📋</span>② 按綠色複製<br><span style="font-weight:600;color:#475569;">一鍵複製完整指令</span></div>
+          <div class="flow-arrow" style="color:var(--indigo);">➜</div>
+          <div class="flow-node"><span class="ico">✨</span>③ 貼去 Gemini<br><span style="font-weight:600;color:#475569;">附加工作紙／連 Drive</span></div>
+          <div class="flow-arrow" style="color:var(--indigo);">➜</div>
+          <div class="flow-node"><span class="ico">💾</span>④ 儲存成 .html<br><span style="font-weight:600;color:#475569;">用下方懶人儲存器</span></div>
+        </div>
+
+        <!-- SYNC STATUS CHECK -->
+        <div id="step3FirebaseStatusBar" style="padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#fef3c7;border:1.5px solid #fcd34d;color:#92400e;">
+          <span>⚠️ 尚未偵測到步驟二的 Firebase 設定（你仍可先預覽指令，完成步驟二後會自動填入！）</span>
+          <button onclick="goToStep(2)" class="btn btn-amber" style="min-height:34px;padding:5px 12px;font-size:12.5px;">去填 Firebase →</button>
+        </div>
+
+        <div class="split-12">
+          <!-- LEFT: LESSON FORM -->
+          <div class="tool-box tool-indigo">
+            <div class="form-grid-2">
+              <div class="field">
+                <label>科目 Subject</label>
+                <select id="pgSubject" onchange="refreshPromptPreview()">
+                  <option value="English Language">English Language (英文)</option>
+                  <option value="Chinese Language (中文)">Chinese Language (中文)</option>
+                  <option value="Mathematics (數學)">Mathematics (數學)</option>
+                  <option value="Integrated Science (綜合科學)" selected>Integrated Science (綜合科學)</option>
+                  <option value="Physics / Chemistry / Biology (高中理科)">Physics / Chemistry / Biology (高中理科)</option>
+                  <option value="History / Geography / Humanities (人文科)">History / Geography / Humanities (人文科)</option>
+                  <option value="Citizenship & Social Development (公民與社會發展)">Citizenship &amp; Social Development (公社)</option>
+                  <option value="Other Subject (其他科目)">Other Subject (其他科目)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>級別與班別 Form &amp; Classes</label>
+                <input id="pgClasses" oninput="refreshPromptPreview()" type="text" value="F.2 (2A, 2B, 2C, 2D, 2E)" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>課題與核心探究問題 Topic &amp; Core Problem</label>
+              <input id="pgTopic" oninput="refreshPromptPreview()" type="text"
+                     value="Natural Acid-Alkali Indicators — Can ANY colourful plant extract be used as an indicator?" />
+            </div>
+
+            <div class="field">
+              <label>你的 Google Drive 教材資料夾／檔案名稱（已與步驟一連動）</label>
+              <input id="pgDriveFolder" oninput="syncDriveFromStep3()" type="text"
+                     placeholder="例如：F2_Science_Materials / Unit9_Worksheet.pdf" />
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label>學生介面預設語言</label>
+                <select id="pgLangMode" onchange="refreshPromptPreview()">
+                  <option value="English-Only default + Bilingual (EN + Traditional Chinese) toggle">英文為主 ＋ 中英切換</option>
+                  <option value="Traditional Chinese default + Bilingual (EN + Traditional Chinese) toggle">繁中為主 ＋ 中英切換</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>每班預設組數</label>
+                <input id="pgGroupCount" oninput="refreshPromptPreview()" type="number" min="4" max="12" value="9" />
+              </div>
+              <div class="field">
+                <label>教師面板密碼</label>
+                <input id="pgTeacherPwd" oninput="refreshPromptPreview()" type="text" value="teacher2026" />
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px;font-weight:900;color:#1e1b4b;margin-bottom:8px;">勾選你想加入的課堂互動功能：</div>
+              <div class="check-grid">
+                <label class="check-card">
+                  <input id="modDragSentence" type="checkbox" checked onchange="refreshPromptPreview()" />
+                  <span>🧩 拖放／點選造句器 (鷹架)</span>
+                </label>
+                <label class="check-card">
+                  <input id="modPeerWall" type="checkbox" checked onchange="refreshPromptPreview()" />
+                  <span>💬 同儕互評牆 ＋ 證據核對</span>
+                </label>
+                <label class="check-card">
+                  <input id="modGrowthCard" type="checkbox" checked onchange="refreshPromptPreview()" />
+                  <span>🌱 確認／修正 ＋ 成長見證卡</span>
+                </label>
+                <label class="check-card">
+                  <input id="modQuiz" type="checkbox" checked onchange="refreshPromptPreview()" />
+                  <span>🎯 5 分鐘小測 ＋ 實時圖表</span>
+                </label>
+                <label class="check-card">
+                  <input id="modFlowchart" type="checkbox" checked onchange="refreshPromptPreview()" />
+                  <span>📥 延伸總結流程圖 (下載 PNG)</span>
+                </label>
+                <label class="check-card" style="background:#f0fdfa;border-color:#5eead4;color:#115e59;">
+                  <input id="modAiCoach" type="checkbox" onchange="refreshPromptPreview()" />
+                  <span>🤖 內置 AI 導師 (選修步驟五)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>額外教學要求（選填，例如：學生英文較弱、暫不劇透答案）</label>
+              <input id="pgExtraNotes" oninput="refreshPromptPreview()" type="text"
+                     placeholder="例如：學生英文較弱，需要簡單詞彙按鈕；Round 1 暫時不要劇透答案..." />
+            </div>
+          </div>
+
+          <!-- RIGHT: GENERATED PROMPT + LAUNCH GEMINI -->
+          <div class="tool-box tool-dark">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:14px;font-weight:900;color:#fde68a;">✨ 已為你組裝好的專業 AI 指令</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button onclick="copyGeneratedPrompt()" class="btn btn-emerald" style="min-height:40px;padding:8px 16px;">
+                  📋 一鍵複製指令
+                </button>
+                <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn btn-primary" style="min-height:40px;padding:8px 14px;">
+                  ✨ 打開 Gemini ↗
+                </a>
+              </div>
+            </div>
+
+            <pre id="generatedPromptPreview" class="code-pre"></pre>
+
+            <!-- Mini Gemini Guide -->
+            <div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#e2e8f0;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-weight:900;color:#7dd3fc;">📌 在 Gemini 貼上後怎樣做？</div>
+              <div>1. 在 Gemini 輸入框按 <span class="ui-pill">＋</span> 上載你的工作紙 PDF/Word（或輸入 <code>@Google Drive</code> 讀取資料夾）。</div>
+              <div>2. 貼上剛才複製的指令並按發送，等約 1 分鐘！</div>
+              <div>3. 見到 AI 輸出一整段 <code>&lt;!DOCTYPE html&gt;...</code> 後，按右上角 <strong>複製程式碼 (Copy)</strong>，貼入下方「懶人轉存 .html 工具」即可下載！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEGINNER HERO FEATURE: ONE-CLICK SAVE AS .HTML TOOL -->
+        <div class="tool-box tool-emerald">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h3 style="margin:0;font-size:17px;font-weight:900;color:#065f46;">
+                💾 電腦新手必備：懶人「一鍵轉存 .html」小工具（免開記事本、永不出錯！）
+              </h3>
+              <p style="margin:3px 0 0;font-size:13.5px;color:#047857;">
+                很多老師用記事本存檔會不小心存成 <code>lesson.html.txt</code> 導致打不開！只要把 AI 給你的程式碼貼進這裡，一鍵下載真正的 <code>.html</code> 網頁檔！
+              </p>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="align-items:end;">
+            <div class="field">
+              <label style="color:#065f46;">1. 為你的課堂網頁改一個英文檔名（不要有空格或中文）</label>
+              <input id="htmlSaverFilename" type="text" value="f2-lesson1" placeholder="例如：f2-lesson1" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button onclick="downloadGeneratedHtmlFile()" class="btn btn-emerald" style="flex:1;">
+                📥 一鍵下載成 .html 檔案
+              </button>
+              <button onclick="previewGeneratedHtmlFile()" class="btn btn-outline">
+                👀 先新分頁預覽效果
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label style="color:#065f46;">2. 把 Gemini / AI 產生的整段程式碼貼在這裡：</label>
+            <textarea id="htmlSaverCode" rows="4"
+                      placeholder="把 AI 回覆的 <!DOCTYPE html> ... </html> 程式碼全選複製貼在這裡..."></textarea>
+          </div>
+        </div>
+
+        <div class="checkpoint-box">
+          <span style="font-size:20px;">✅</span>
+          <span>完成標誌（Checkpoint）：你的電腦「下載 (Downloads)」資料夾裡已經有一個 <code>.html</code> 檔案（雙擊它就能在瀏覽器看到你的互動課堂！）。</span>
+        </div>
+
+        <details class="rescue-box">
+          <summary>😅 卡關點算？（Gemini 只給了一半程式碼？預覽畫面怪怪的？）<span>▼</span></summary>
+          <div class="rescue-content">
+            <div><strong>Q：Gemini 生成的程式碼在半路停了怎麼辦？</strong><br>直接回覆 Gemini：「請繼續輸出剩餘的程式碼，並給我完整單一 HTML 檔案」即可。</div>
+            <div><strong>Q：下載後的網頁文字或顏色想微調怎麼辦？</strong><br>完全不需要自己改程式碼！把下載好的 <code>.html</code> 拖回 Gemini，用廣東話／中文說「把 Q2 改成……」、「字體大一點」，它就會給你全新一版！</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(2)" class="btn btn-outline">← 上一步：Firebase 數據箱</button>
+        <button onclick="completeAndNext(3, 4)" class="btn btn-primary">標記步驟三完成，前往步驟四（上線與 QR Code）→</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 4: FREE GITHUB PAGES HOSTING + SMART URL BUILDER + OFFLINE QR CODE  -->
+    <!-- ========================================================================= -->
+    <section id="panel4" class="step-panel" data-panel="4">
+      <div class="panel-head" style="background:linear-gradient(90deg,#ecfdf5 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#d1fae5;color:#047857;">4</div>
+          <div>
+            <h2 data-zh="步驟四：2 分鐘免費放上網（GitHub Pages）＋ 產生課堂 QR Code"
+                data-bi="步驟四：免費放上網與 QR Code｜Step 4: Host Free on GitHub Pages &amp; Generate Classroom QR Code">
+              步驟四：2 分鐘免費放上網（GitHub Pages）＋ 產生課堂 QR Code
+            </h2>
+            <p data-zh="讓全班學生的 iPad 免裝 App，用相機一掃 QR Code 就能同時進入你的互動課堂並傳回數據！"
+               data-bi="免裝 App，iPad 一掃即入！｜Zero app install — students scan your QR code with iPad camera and join instantly.">
+              讓全班學生的 iPad 免裝 App，用相機一掃 QR Code 就能同時進入你的互動課堂並傳回數據！
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn4" onclick="toggleStepDone(4)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <div class="analogy-box" style="border-left-color:var(--emerald);background:#ecfdf5;">
+          <span class="emoji">🌐</span>
+          <div>
+            <strong>白話解說：</strong>你電腦裡的 <code>.html</code> 檔目前只有你自己看到。放上免費的 <strong>GitHub Pages</strong>，就像把海報貼上「全校看得到的電子壁報板」，馬上變出一條專屬網址和 QR Code！
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#d1fae5;border:1.5px solid #10b981;border-radius:16px;padding:14px 18px;">
+          <div style="font-weight:800;color:#065f46;font-size:14.5px;">
+            👉 第一動作：打開 GitHub（可用你的 <strong>Gmail</strong> 免費註冊或 Continue with Google 登入！）
+          </div>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-emerald">
+            🐙 新分頁打開 GitHub ↗
+          </a>
+        </div>
+
+        <!-- 4 VISUAL GITHUB UI MOCKUPS -->
+        <div class="info-grid-2">
+          <!-- 4.1 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num emerald">1</span>
+              <h3>建立一個免費「課堂倉庫」</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">github.com 右上角</div>
+              <div class="mock-body">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="click-target">➕ <span class="tap-tag">①按右上加號</span></span>
+                  <span>➜</span>
+                  <span class="click-target">New repository <span class="tap-tag">②</span></span>
+                </div>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;">
+                  <div>Repository name 填：<code>class-lab</code></div>
+                  <div>權限保持勾選：<strong>🔘 Public（公開，必選！）</strong></div>
+                  <span class="click-target green" style="width:fit-content;">Create repository <span class="tap-tag">③按綠掣</span></span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              這個 <code>class-lab</code> 倉庫也是<strong>只需開一次</strong>，以後新做的課堂 HTML 全都放進去就好！
+            </p>
+          </div>
+
+          <!-- 4.2 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num emerald">2</span>
+              <h3>拖入剛才下載的 .html 檔案</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">github.com/你的用戶名/class-lab</div>
+              <div class="mock-body">
+                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px;">
+                  找到這行藍字：<span class="click-target" style="padding:2px 8px;">uploading an existing file <span class="tap-tag">①按這</span></span>
+                </div>
+                <div style="border:2px dashed #10b981;border-radius:8px;padding:8px;text-align:center;background:#ecfdf5;font-weight:800;color:#065f46;">
+                  📄 把 <code>f2-lesson1.html</code> 拖放進來！
+                </div>
+                <span class="click-target green" style="width:fit-content;">Commit changes <span class="tap-tag">②拉到底按綠掣</span></span>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              ⚠️ 檔名切記只用英文、數字、減號（如 <code>f2-lesson1.html</code>），不要有中文或空格！
+            </p>
+          </div>
+
+          <!-- 4.3 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num emerald">3</span>
+              <h3>開啟免費網站功能 (Pages)</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">倉庫頂部選單</div>
+              <div class="mock-body">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #cbd5e1;padding-bottom:6px;">
+                  <span style="color:#64748b;">&lt;&gt; Code</span>
+                  <span style="color:#64748b;">Issues</span>
+                  <span class="click-target" style="padding:2px 8px;">⚙️ Settings <span class="tap-tag">①按這</span></span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span>左邊選單按</span>
+                  <span class="click-target" style="padding:2px 8px;">Pages <span class="tap-tag">②</span></span>
+                  <span>➜ Branch 下拉選</span>
+                  <span class="ui-pill ui-pill-green">main</span>
+                  <span>➜</span>
+                  <span class="click-target green" style="padding:2px 9px;">Save <span class="tap-tag">③</span></span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              按完 Save 後<strong>等約 1 分鐘</strong>，按瀏覽器重新整理（F5），你的免費網站就正式上線！
+            </p>
+          </div>
+
+          <!-- 4.4 -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num emerald">4</span>
+              <h3>免記格式！用下面 3 格自動拼出網址</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">網址公式圖解</div>
+              <div class="mock-body" style="text-align:center;">
+                <div style="font-family:monospace;font-size:12px;line-height:2;">
+                  https://<span class="ui-pill ui-pill-blue">用戶名</span>.github.io/<span class="ui-pill ui-pill-amber">倉庫名</span>/<span class="ui-pill ui-pill-green">檔名.html</span>
+                </div>
+                <div style="font-size:11.5px;color:#475569;">
+                  例：<code>https://chan-sir.github.io/class-lab/f2-lesson1.html</code>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              不用自己慢慢拼字！直接在下方「3 格自動拼網址器」輸入，一鍵測試兼生成高清 QR Code！
+            </p>
+          </div>
+        </div>
+
+        <!-- SMART 3-BOX URL BUILDER + OFFLINE QR CODE GENERATOR -->
+        <div class="tool-box tool-emerald">
+          <h3 style="margin:0;font-size:17px;font-weight:900;color:#065f46;">
+            📱 懶人 3 格自動拼網址 ＋ 即場高清 QR Code 產生器（離線也可用！）
+          </h3>
+
+          <div class="split-12" style="align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label style="color:#065f46;">① GitHub 用戶名</label>
+                  <input id="ghUserInput" oninput="buildGithubUrl()" type="text" placeholder="例如：chan-sir" />
+                </div>
+                <div class="field">
+                  <label style="color:#065f46;">② 倉庫名稱 (Repo)</label>
+                  <input id="ghRepoInput" oninput="buildGithubUrl()" type="text" value="class-lab" placeholder="class-lab" />
+                </div>
+                <div class="field">
+                  <label style="color:#065f46;">③ HTML 檔名</label>
+                  <input id="ghFileInput" oninput="buildGithubUrl()" type="text" value="f2-lesson1.html" placeholder="f2-lesson1.html" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label style="color:#065f46;">最終課堂網址（可直接修改，或直接貼上現有網址）：</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="qrUrlInput" type="text" style="flex:1;min-width:220px;font-family:monospace;font-size:12.5px;"
+                         placeholder="https://你的用戶名.github.io/class-lab/f2-lesson1.html" />
+                  <button onclick="generateClassroomQR()" class="btn btn-emerald">✨ 生成 QR Code</button>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button onclick="openClassroomUrl()" class="btn btn-outline">🔗 開新分頁測試我的網頁 ↗</button>
+                <button onclick="copyClassroomUrl()" class="btn btn-outline">📋 複製課堂網址</button>
+              </div>
+            </div>
+
+            <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <div id="qrPreviewWrap" class="qr-box">
+                <span style="font-size:13px;color:#64748b;font-weight:700;">填好左邊網址後<br>按「生成 QR Code」</span>
+              </div>
+              <div id="qrActionRow" style="display:none;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <button onclick="downloadQR()" class="btn btn-dark" style="min-height:38px;padding:7px 14px;font-size:13px;">
+                  📥 下載高清 PNG
+                </button>
+                <button onclick="openFullscreenQR()" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:13px;">
+                  🖥️ 大銀幕投影 QR
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkpoint-box">
+          <span style="font-size:20px;">🎉</span>
+          <span>恭喜你！！完成這一步，你的互動課堂已經正式上線並能即時收集全班學生數據！用自己手機掃一下剛才的 QR Code 試玩吧！</span>
+        </div>
+
+        <details class="rescue-box">
+          <summary>😅 卡關點算？（打開網址見到 404 Page not found？）<span>▼</span></summary>
+          <div class="rescue-content">
+            <div><strong>1. 還沒等夠 1 分鐘：</strong>GitHub Pages 剛開啟或剛上載檔案需要約 60 秒發佈，請等 1 分鐘再按 F5 重新整理！</div>
+            <div><strong>2. 大小寫或檔名不符：</strong>GitHub 網址區分大小寫！請確認 <code>F2-Lab.html</code> 與 <code>f2-lab.html</code> 完全一致，而且不要漏掉 <code>.html</code>。</div>
+            <div><strong>3. 倉庫設成了 Private：</strong>請回 Settings → 拉到最底 Danger Zone 確認倉庫是 <strong>Public</strong>。</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(3)" class="btn btn-outline">← 上一步：AI 生成 HTML</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button onclick="completeAndNext(4, 6)" class="btn btn-emerald">跳過選修，直接看課前 2 分鐘清單 →</button>
+          <button onclick="completeAndNext(4, 5)" class="btn btn-outline">✨ 選修：再加免費 AI 導師 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 5 (OPTIONAL): CLOUDFLARE WORKERS AI COACH                           -->
+    <!-- ========================================================================= -->
+    <section id="panel5" class="step-panel" data-panel="5">
+      <div class="panel-head" style="background:linear-gradient(90deg,#f0fdfa 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#ccfbf1;color:#0f766e;">5</div>
+          <div>
+            <span class="badge-status" style="background:#ccfbf1;color:#0f766e;margin-bottom:5px;">✨ 選修進階加分項（Optional Add-On · 可隨時跳過）</span>
+            <h2 data-zh="步驟五：加入免費內置「蘇格拉底 AI 導師」（Cloudflare Workers AI · 香港實測可用）"
+                data-bi="步驟五（選修）：免費 AI 導師｜Step 5 (Optional): Free Socratic AI Coach (Cloudflare Workers AI)">
+              步驟五：加入免費內置「蘇格拉底 AI 導師」（Cloudflare Workers AI · 香港實測可用）
+            </h2>
+            <p data-zh="完成步驟一至四已 100% 夠用！如果你想學生在網頁內即場問 AI（只引導不給答案、免翻牆、免 API Key），才需要做這一步。"
+               data-bi="香港免 403、免 API Key！｜Runs Llama 3.3 70B free in Hong Kong with zero API keys and zero geo-blocks.">
+              完成步驟一至四已 100% 夠用！如果你想學生在網頁內即場問 AI（只引導不給答案、免翻牆、免 API Key），才需要做這一步。
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn5" onclick="toggleStepDone(5)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <div class="analogy-box" style="border-left-color:var(--teal);background:#f0fdfa;">
+          <span class="emoji">🤖</span>
+          <div>
+            <strong>為什麼用 Cloudflare Workers AI？</strong>在香港直接呼叫 Gemini API 容易遇上地區封鎖（HTTP 403）；Cloudflare 內置免費 AI 模型（Llama 3.3 70B）免信用卡、免 API Key、香港穩定直連！
+          </div>
+        </div>
+
+        <!-- 3 VISUAL CLOUDFLARE UI MOCKUPS -->
+        <div class="info-grid-3">
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num teal">1</span>
+              <h3>建立一個免費 Worker</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">dash.cloudflare.com</div>
+              <div class="mock-body">
+                <div>左邊選單：<span class="ui-pill">Build</span> → <span class="ui-pill">Compute</span> → <span class="click-target" style="padding:2px 7px;">Workers &amp; Pages <span class="tap-tag">①</span></span></div>
+                <div>按 <span class="click-target blue" style="padding:2px 8px;">Create <span class="tap-tag">②</span></span> → 選 <strong>Start with Hello World!</strong> → 按 <strong>Deploy</strong></div>
+              </div>
+            </div>
+            <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener" class="btn btn-teal" style="width:100%;">
+              ☁️ 新分頁打開 Cloudflare ↗
+            </a>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num teal">2</span>
+              <h3>綁定免費 Workers AI</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">進入該 Worker 設定</div>
+              <div class="mock-body">
+                <div><span class="ui-pill">Settings</span> → <span class="click-target" style="padding:2px 7px;">Bindings <span class="tap-tag">①</span></span> → <span class="click-target blue" style="padding:2px 7px;">Add <span class="tap-tag">②</span></span></div>
+                <div style="background:#f0fdfa;border:1px solid #5eead4;border-radius:8px;padding:7px;">
+                  選 <strong>Workers AI</strong> → Variable name 必填大寫 <code>AI</code> → 按 <strong>Deploy</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="circle-num teal">3</span>
+              <h3>貼上 worker.js 並測試</h3>
+            </div>
+            <div class="ui-mock">
+              <div class="mock-bar">Worker 右上角</div>
+              <div class="mock-body">
+                <div>按 <span class="click-target blue" style="padding:2px 8px;">Edit code <span class="tap-tag">①</span></span> → 全選舊碼並貼上右邊的 <code>worker.js</code> → 按 <strong>Deploy</strong></div>
+                <div>複製 <code>https://xxx.workers.dev</code> 網址貼入下方測試！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="tool-box tool-teal">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="color:#115e59;">🔌 貼上你的 Cloudflare Worker 網址（會自動帶入步驟三）：</strong>
+              <span id="workerPingBadge" class="badge-status" style="background:#fff;color:#475569;border:1px solid #cbd5e1;">選填</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="cfWorkerUrlInput" oninput="saveTeacherConfigAndRefreshPrompt()" type="text"
+                     style="flex:1;min-width:200px;font-family:monospace;font-size:12.5px;"
+                     placeholder="https://my-tutor.username.workers.dev" />
+              <button onclick="testTeacherWorker()" class="btn btn-teal">⚡ Ping 測試</button>
+            </div>
+            <p style="margin:0;font-size:13px;color:#0f766e;">
+              💡 測試通過後，回到步驟三勾選「🤖 內置 AI 導師」，指令就會自動把這個網址包進去！
+            </p>
+          </div>
+
+          <div class="tool-box tool-dark">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:13.5px;font-weight:900;color:#5eead4;">worker.js（一鍵複製全選貼上即可）</span>
+              <button onclick="copyWorkerCode()" class="btn btn-teal" style="min-height:36px;padding:6px 14px;font-size:13px;">
+                📋 複製 worker.js
+              </button>
+            </div>
+            <pre id="workerCodeBox" class="code-pre" style="max-height:240px;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(4)" class="btn btn-outline">← 上一步：上線與 QR Code</button>
+        <button onclick="completeAndNext(5, 6)" class="btn btn-primary">前往最後一步：課前 2 分鐘檢查清單 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- STEP 6: 2-MINUTE PRE-LESSON ZERO-MISTAKE CHECKLIST                       -->
+    <!-- ========================================================================= -->
+    <section id="panel6" class="step-panel" data-panel="6">
+      <div class="panel-head" style="background:linear-gradient(90deg,#f5f3ff 0%,#ffffff 100%);">
+        <div class="panel-head-left">
+          <div class="step-badge-xl" style="background:#ede9fe;color:#6d28d9;">6</div>
+          <div>
+            <h2 data-zh="步驟六：走進課室前 2 分鐘「零失誤」互動檢查清單"
+                data-bi="步驟六：課前 2 分鐘檢查清單｜Step 6: 2-Minute Pre-Lesson Zero-Mistake Checklist">
+              步驟六：走進課室前 2 分鐘「零失誤」互動檢查清單
+            </h2>
+            <p data-zh="每次上課前花 2 分鐘逐格點選打勾，確保 30 部學生 iPad 全程順暢同步！"
+               data-bi="逐格打勾，確保課堂順暢無阻｜Tap each card before class starts to guarantee a smooth iPad lesson.">
+              每次上課前花 2 分鐘逐格點選打勾，確保 30 部學生 iPad 全程順暢同步！
+            </p>
+          </div>
+        </div>
+        <button id="doneBtn6" onclick="toggleStepDone(6)" class="btn btn-done">⬜ 標記完成</button>
+      </div>
+
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;" id="preLessonGrid">
+          <div class="precheck-card" onclick="togglePreCheck(this, 1)">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-num purple">1</span>
+              <span class="pc-icon" style="font-size:20px;">⬜</span>
+            </div>
+            <strong style="color:#4c1d95;font-size:15px;">🟢 檢查綠燈同步</strong>
+            <div style="font-size:13px;color:var(--ink-2);">打開你的課堂網址，確認左上角顯示綠燈 <code>Cloud Sync Active</code>。</div>
+          </div>
+
+          <div class="precheck-card" onclick="togglePreCheck(this, 2)">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-num purple">2</span>
+              <span class="pc-icon" style="font-size:20px;">⬜</span>
+            </div>
+            <strong style="color:#4c1d95;font-size:15px;">👥 設定本班組數</strong>
+            <div style="font-size:13px;color:var(--ink-2);">用密碼進入教師面板，選今堂班別並設定實際組數（如 8 組或 9 組）。</div>
+          </div>
+
+          <div class="precheck-card" onclick="togglePreCheck(this, 3)">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-num purple">3</span>
+              <span class="pc-icon" style="font-size:20px;">⬜</span>
+            </div>
+            <strong style="color:#4c1d95;font-size:15px;">🔒 善用鎖頁與暫停</strong>
+            <div style="font-size:13px;color:var(--ink-2);">先鎖住 Step 2–5 防止偷步；老師講解時一按 <code>Pause iPads</code> 全班鎖屏！</div>
+          </div>
+
+          <div class="precheck-card" onclick="togglePreCheck(this, 4)">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-num purple">4</span>
+              <span class="pc-icon" style="font-size:20px;">⬜</span>
+            </div>
+            <strong style="color:#4c1d95;font-size:15px;">🧹 清空課前測試數據</strong>
+            <div style="font-size:13px;color:var(--ink-2);">如果課前自己試玩過，按 <code>Clear Class</code> 清空舊答案（不會清掉組數設定）。</div>
+          </div>
+
+          <div class="precheck-card" onclick="togglePreCheck(this, 5)">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-num purple">5</span>
+              <span class="pc-icon" style="font-size:20px;">⬜</span>
+            </div>
+            <strong style="color:#4c1d95;font-size:15px;">📷 投影大銀幕 QR Code</strong>
+            <div style="font-size:13px;color:var(--ink-2);">學生用 iPad 相機一掃，選班別、組別、學號，1 分鐘內全班準時開課！</div>
+          </div>
+        </div>
+
+        <div id="preCheckBanner" class="checkpoint-box" style="display:none;background:#d1fae5;border-style:solid;">
+          <span style="font-size:22px;">🏆</span>
+          <span>太棒了！課前 5 項檢查全部通過，你可以充滿信心地上課啦！</span>
+        </div>
+
+        <!-- AFTER WORKSHOP TIP -->
+        <div style="background:linear-gradient(135deg,#eef2ff 0%,#f0fdf4 100%);border:2px solid #c7d2fe;border-radius:18px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <strong style="font-size:15.5px;color:#1e1b4b;">💡 課後想改題目、改顏色，或者做第二課怎麼辦？</strong>
+            <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px;">
+              • <strong>修改同一課：</strong>把 <code>.html</code> 上載回 Gemini，用中文說「把 Q3 改難一點」，再上載到 GitHub 覆蓋舊檔即可。<br>
+              • <strong>製作下一課：</strong>步驟二的 Firebase <strong>完全不用重設</strong>！直接從步驟三改課題、生成新 <code>.html</code> 放上 GitHub 即可，5 分鐘完成一課！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button onclick="goToStep(4)" class="btn btn-outline">← 返回步驟四（QR Code）</button>
+        <button onclick="toggleStepDone(6)" class="btn btn-emerald">🎉 完成整個工作坊手冊！</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== TROUBLESHOOTING FAQ MODAL ==================== -->
+  <div id="faqModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('faqModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:900;">🛟 常見問題急救站｜Troubleshooting FAQ</h3>
+        <button onclick="closeModal('faqModal')" class="btn" style="min-height:34px;padding:5px 12px;background:#334155;color:#fff;font-size:13px;">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
+          <strong style="color:#92400e;">Q1. Firebase 測試出現「HTTP 401 / 403」或學生答案收不到？</strong>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#78350f;">這是因為 Firebase 的 <strong>Rules</strong> 未按 Publish（或 30 日測試期過期）。回到 Firebase → Realtime Database → <strong>Rules</strong> → 貼上 <code>{ "rules": { "lessons": { ".read": true, ".write": true } } }</code> → 按藍色 <strong>Publish</strong> 即解決！</p>
+        </div>
+        <div style="background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:16px;padding:14px;">
+          <strong style="color:#065f46;">Q2. 上載去 GitHub 後，開網址見到 404 Page not found？</strong>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#047857;">① 確認等足 1 分鐘並按 F5 重新整理；② 確認檔名沒有中文字或空格且大小寫完全相同；③ 確認在 Settings → Pages 選了 <code>main</code> 並按了 <code>Save</code>。</p>
+        </div>
+        <div style="background:#fff1f2;border:1.5px solid #fda4af;border-radius:16px;padding:14px;">
+          <strong style="color:#9f1239;">Q3. 選修步驟五 Cloudflare AI 導師在香港出現「HTTP 403」？</strong>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#881337;">香港 Cloudflare 節點不能直連 Gemini API。請按步驟五使用 Cloudflare 內置 <strong>Workers AI</strong>（Bindings 變數名 <code>AI</code>），使用 Llama 3.3 70B，免費且香港穩定可用。</p>
+        </div>
+        <div style="background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:16px;padding:14px;">
+          <strong style="color:#0369a1;">Q4. 課室 Wi-Fi 突然很慢怎麼辦？</strong>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#0c4a6e;">本提示詞生成的網頁內置<strong>離線容錯保護</strong>：即使網路短暫中斷，學生畫面不會白屏或遺失答案，連回網路後可繼續提交。</p>
+        </div>
+        <div style="background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:16px;padding:14px;">
+          <strong style="color:#3730a3;">Q5. 我不懂寫程式，之後想修改題目或文字怎麼辦？</strong>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#312e81;">把 <code>.html</code> 檔案丟回 Gemini，直接用中文講「幫我把第 2 題改成……」，然後用步驟三的「懶人轉存 .html 小工具」下載新版，再上載 GitHub 覆蓋同名檔案即可！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN QR MODAL ==================== -->
+  <div id="qrModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('qrModal')">
+    <div class="modal-card" style="max-width:520px;text-align:center;">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:900;">📷 全班掃描進入互動課堂</h3>
+        <button onclick="closeModal('qrModal')" class="btn" style="min-height:34px;padding:5px 12px;background:#334155;color:#fff;font-size:13px;">✕ 關閉</button>
+      </div>
+      <div class="modal-body" style="align-items:center;padding:28px;">
+        <div id="qrFullscreenCanvasWrap" style="padding:16px;background:#fff;border:3px solid #0f172a;border-radius:20px;"></div>
+        <div id="qrFullscreenUrlText" style="font-family:monospace;font-size:13px;color:#334155;word-break:break-all;margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="toast hidden"></div>
+
+  <!-- ==================== JAVASCRIPT (100% SELF-CONTAINED & OFFLINE READY) ==================== -->
+  <script>
+    // ==================== PURE-JS ISO 18004 QR CODE ENCODER (VERSIONS 1-10, EC-M) ====================
+    const MiniQR = (() => {
+      // GF(256) exp/log tables with primitive polynomial 0x11D
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x; LOG[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+      function rsGen(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+      function rsRem(data, ecLen) {
+        const gen = rsGen(ecLen);
+        const res = new Uint8Array(ecLen);
+        for (const b of data) {
+          const factor = b ^ res[0];
+          res.copyWithin(0, 1);
+          res[ecLen - 1] = 0;
+          for (let i = 0; i < ecLen; i++) res[i] ^= gfMul(gen[i + 1], factor);
+        }
+        return res;
+      }
+
+      // Version tables for Error Correction Level M: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCoords]
+      const VER_M = [
+        null,
+        [26, 10, 1, 16, 0, 0, []],
+        [44, 16, 1, 28, 0, 0, [6, 18]],
+        [70, 26, 1, 44, 0, 0, [6, 22]],
+        [100, 18, 2, 32, 0, 0, [6, 26]],
+        [134, 24, 2, 43, 0, 0, [6, 30]],
+        [172, 16, 4, 27, 0, 0, [6, 34]],
+        [196, 18, 4, 31, 0, 0, [6, 22, 38]],
+        [242, 22, 2, 38, 2, 39, [6, 24, 42]],
+        [292, 22, 3, 36, 2, 37, [6, 26, 46]],
+        [346, 26, 4, 43, 1, 44, [6, 28, 50]]
+      ];
+
+      function encode(text) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = 1;
+        for (; ver <= 10; ver++) {
+          const [, , g1b, g1d, g2b, g2d] = VER_M[ver];
+          const capBytes = g1b * g1d + g2b * g2d;
+          const overhead = ver < 10 ? 2 : 3; // 4-bit mode + (8 or 16)-bit count + 4-bit term
+          if (bytes.length + overhead <= capBytes) break;
+        }
+        if (ver > 10) throw new Error("URL 太長，請縮短網址");
+
+        const [totalCW, ecPerBlock, g1b, g1d, g2b, g2d, align] = VER_M[ver];
+        const dataCap = g1b * g1d + g2b * g2d;
+
+        // Build bit buffer (Byte mode = 0100)
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const termLen = Math.min(4, dataCap * 8 - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          dataCW.push(v);
+        }
+        let padToggle = 0;
+        while (dataCW.length < dataCap) {
+          dataCW.push(padToggle ? 0x11 : 0xec);
+          padToggle ^= 1;
+        }
+
+        // Split into blocks & compute RS EC
+        const blocks = [];
+        let offset = 0;
+        for (let i = 0; i < g1b; i++) {
+          const d = dataCW.slice(offset, offset + g1d); offset += g1d;
+          blocks.push({ d, e: rsRem(d, ecPerBlock) });
+        }
+        for (let i = 0; i < g2b; i++) {
+          const d = dataCW.slice(offset, offset + g2d); offset += g2d;
+          blocks.push({ d, e: rsRem(d, ecPerBlock) });
+        }
+
+        // Interleave data and EC codewords
+        const allCW = [];
+        const maxD = Math.max(g1d, g2d);
+        for (let i = 0; i < maxD; i++) {
+          for (const b of blocks) if (i < b.d.length) allCW.push(b.d[i]);
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (const b of blocks) allCW.push(b.e[i]);
+        }
+
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size)); // 0 empty, 1 black, -1 white
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setMod = (r, c, dark, fn = false) => {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          grid[r][c] = dark ? 1 : -1;
+          if (fn) isFunc[r][c] = 1;
+        };
+
+        // Finder patterns + separators
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+                (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setMod(r, c, dark, true);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setMod(6, i, i % 2 === 0, true);
+          setMod(i, 6, i % 2 === 0, true);
+        }
+
+        // Alignment patterns
+        for (const r of align) {
+          for (const c of align) {
+            if ((r <= 8 && c <= 8) || (r <= 8 && c >= size - 9) || (r >= size - 9 && c <= 8)) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setMod(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+              }
+            }
+          }
+        }
+
+        // Reserve format info + dark module
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+        }
+        for (let i = 0; i < 8; i++) {
+          isFunc[8][size - 1 - i] = 1;
+          isFunc[size - 1 - i][8] = 1;
+        }
+        setMod(size - 8, 8, true, true);
+
+        // Version info (for ver >= 7)
+        if (ver >= 7) {
+          let rem = ver;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+          const vBits = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const bit = Boolean((vBits >> i) & 1);
+            const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+            setMod(a, b, bit, true);
+            setMod(b, a, bit, true);
+          }
+        }
+
+        // Place data bits (using mask 0: (r + c) % 2 === 0, then evaluate best mask 0..7)
+        const dataBits = [];
+        for (const cw of allCW) for (let b = 7; b >= 0; b--) dataBits.push((cw >> b) & 1);
+
+        let bitIdx = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const upward = ((right + 1) & 2) === 0;
+            const r = upward ? (size - 1 - vert) : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunc[r][c]) {
+                const bit = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+                grid[r][c] = bit ? 1 : -1;
+              }
+            }
+          }
+        }
+
+        // Mask functions
+        const maskFns = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+
+        function applyMaskAndFormat(maskId) {
+          const m = grid.map(row => new Int8Array(row));
+          const fn = maskFns[maskId];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && fn(r, c)) m[r][c] = -m[r][c];
+            }
+          }
+          // Format info for EC Level M (00) + 3-bit maskId
+          const data = (0b00 << 3) | maskId;
+          let rem = data;
+          for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+          const fBits = ((data << 10) | rem) ^ 0x5412;
+          const bitAt = i => ((fBits >> i) & 1) ? 1 : -1;
+
+          for (let i = 0; i <= 5; i++) m[8][i] = bitAt(14 - i);
+          m[8][7] = bitAt(8); m[8][8] = bitAt(7); m[7][8] = bitAt(6);
+          for (let i = 9; i < 15; i++) m[14 - i][8] = bitAt(14 - i);
+
+          for (let i = 0; i < 8; i++) m[size - 1 - i][8] = bitAt(14 - i);
+          for (let i = 8; i < 15; i++) m[8][size - 15 + i] = bitAt(14 - i);
+          m[size - 8][8] = 1;
+          return m;
+        }
+
+        function penalty(m) {
+          let score = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (m[r][c] === m[r][c - 1]) { run++; if (run === 5) score += 3; else if (run > 5) score++; }
+              else run = 1;
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (m[r][c] === m[r - 1][c]) { run++; if (run === 5) score += 3; else if (run > 5) score++; }
+              else run = 1;
+            }
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = m[r][c];
+              if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+            }
+          }
+          return score;
+        }
+
+        let bestMat = null, bestScore = Infinity;
+        for (let k = 0; k < 8; k++) {
+          const mat = applyMaskAndFormat(k);
+          const sc = penalty(mat);
+          if (sc < bestScore) { bestScore = sc; bestMat = mat; }
+        }
+        return bestMat;
+      }
+
+      function renderToCanvas(text, pxSize = 240) {
+        const mat = encode(text);
+        const n = mat.length;
+        const quiet = 4;
+        const total = n + quiet * 2;
+        const scale = Math.max(2, Math.floor(pxSize / total));
+        const canvas = document.createElement("canvas");
+        canvas.width = total * scale;
+        canvas.height = total * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f172a";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c] === 1) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+        return canvas;
+      }
+
+      return { renderToCanvas };
+    })();
+
+    // ==================== DATA & TEMPLATES ====================
+    const SUBJECT_EXAMPLES = [
+      {
+        id: "sci",
+        labelZh: "🧪 科學 / 理科",
+        labelBi: "🧪 科學 / 理科｜Science",
+        subjectVal: "Integrated Science (綜合科學)",
+        classes: "F.2 (2A, 2B, 2C, 2D, 2E)",
+        topic: "Natural Acid-Alkali Indicators — Can ANY colourful plant extract be used as an indicator?",
+        driveHint: "F2_Science_Materials",
+        r1: "第一輪：只用酸測試 3 種植物汁液，拖放詞卡完成初步推論。",
+        wall: "同儕牆：互查其他組的結論與觀察是否吻合（✅ 吻合 / ⚠️ 不吻合）。",
+        r2: "第二輪：補測鹼，對照兩輪結果，填寫成長見證卡 (v1→v2)。",
+        quiz: "5 分鐘小測：4 條常見誤解 MC，實時圖表顯示全班弱項。"
+      },
+      {
+        id: "eng",
+        labelZh: "📖 英文科",
+        labelBi: "📖 英文科｜English",
+        subjectVal: "English Language",
+        classes: "F.2 (2A, 2B, 2C, 2D, 2E)",
+        topic: "Persuasive Writing — Upgrading Weak Arguments with Evidence & Connectives",
+        driveHint: "F2_English_Writing_Unit4",
+        r1: "Round 1：小組先用 Drag & Drop 句型組合第一版論點句 (Draft v1)。",
+        wall: "Peer Wall：同學互評論點是否具說服力，給予「證據充足／連接詞恰當」回饋。",
+        r2: "Round 2：根據同儕回饋及提問，寫出升級版段落 (v2) 並展示成長卡。",
+        quiz: "5-Min Quiz：4 條連接詞與論證結構 MC 小測，即時檢視全班掌握度。"
+      },
+      {
+        id: "chi",
+        labelZh: "✍️ 中文科",
+        labelBi: "✍️ 中文科｜Chinese",
+        subjectVal: "Chinese Language (中文)",
+        classes: "F.3 (3A, 3B, 3C, 3D, 3E)",
+        topic: "議論文論證方法辨析與論點昇華（舉例論證 vs 對比論證）",
+        driveHint: "中三中文_議論文教材",
+        r1: "第一輪：閱讀課文節錄，小組點選論證方法並拖放句式作初步分析。",
+        wall: "同儕牆：匿名投影各組分析，互查「論據是否扣緊論點」。",
+        r2: "第二輪：根據討論修正分析或改寫更精準的論點句，生成成長見證卡。",
+        quiz: "5 分鐘小測：辨析 4 段短文的論證手法，即時統計全班答對率。"
+      },
+      {
+        id: "math",
+        labelZh: "📐 數學科",
+        labelBi: "📐 數學科｜Mathematics",
+        subjectVal: "Mathematics (數學)",
+        classes: "F.2 (2A, 2B, 2C, 2D, 2E)",
+        topic: "Error Analysis in Algebraic Identities — Spotting Common Expansion Traps",
+        driveHint: "F2_Maths_Identities_WS",
+        r1: "第一輪：小組診斷一題「常見錯解」，點選錯誤步驟並以詞卡說明錯因。",
+        wall: "同儕牆：比較各組找出的錯因與修正方法，點選「步驟正確／仍有漏洞」。",
+        r2: "第二輪：挑戰進階變式題並確認或修正思路，記錄於成長見證卡。",
+        quiz: "5 分鐘小測：4 條經典符號陷阱題（如 (a-b)²），即時紅綠燈顯示難題。"
+      },
+      {
+        id: "hum",
+        labelZh: "🌍 人文 / 歷史 / 公社",
+        labelBi: "🌍 人文與公社｜Humanities & CSD",
+        subjectVal: "History / Geography / Humanities (人文科)",
+        classes: "F.4 (4A, 4B, 4C, 4D)",
+        topic: "Source-Based Evaluation — Judging Reliability & Bias from Primary Sources",
+        driveHint: "F4_History_DBQ_Sources",
+        r1: "第一輪：閱讀單一史料／新聞摘錄，小組評定可信度並拖放「立場＋證據」句型。",
+        wall: "同儕牆：匿名對比不同組的觀點分歧，互查「推論有否偏頗」。",
+        r2: "第二輪：加入第二份對立史料，比較前後立場轉變並自動生成成長見證卡。",
+        quiz: "5 分鐘小測：4 條資料回應題技巧 MC，即時檢視學生史料分析弱點。"
+      }
+    ];
+
+    const WORKER_JS_TEMPLATE = `const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ error: "Use POST" }), {
+        status: 405, headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
+    }
+    try {
+      const body = await request.json();
+      const sysText = [
+        body.systemContext || "You are a Socratic tutor. Ask 1-2 short guiding questions. Never give away the final answer directly.",
+        body.studentContext ? \`Student group's live data:\\n\${body.studentContext}\` : ""
+      ].filter(Boolean).join("\\n\\n");
+      const messages = [
+        { role: "system", content: sysText },
+        ...(body.messages || []).map(m => ({
+          role: m.role === "assistant" ? "assistant" : "user",
+          content: String(m.content || "")
+        }))
+      ];
+      const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+      const aiResp = await env.AI.run(model, { messages, max_tokens: 220, temperature: 0.6 });
+      return new Response(JSON.stringify({ reply: aiResp?.response || "Can you check your evidence again?", model }), {
+        status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: err.message }), {
+        status: 500, headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
+    }
+  }
+};`;
+
+    // ==================== STATE ====================
+    let isBilingual = false;
+    let isFocusMode = true; // Beginner-friendly guided one-step-at-a-time default!
+    let currentStep = 0;
+    let activeSubjectId = "sci";
+    let completedSteps = JSON.parse(localStorage.getItem("tw_completed_steps_v2") || "{}");
+    let preChecks = {};
+    let lastGeneratedQrCanvas = null;
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    // ==================== VIEW MODE & NAVIGATION ====================
+    function toggleViewMode() {
+      isFocusMode = !isFocusMode;
+      renderViewMode();
+      showToast(isFocusMode ? "📖 已切換為「一步步專注模式」" : "📜 已展開全部步驟，可上下捲動瀏覽");
+    }
+
+    function renderViewMode() {
+      document.getElementById("viewModeText").textContent = isFocusMode
+        ? (isBilingual ? "一步步模式｜Focus" : "一步步專注模式")
+        : (isBilingual ? "全部展開｜All Steps" : "全部步驟總覽");
+
+      document.querySelectorAll(".step-panel").forEach(panel => {
+        const pNum = Number(panel.dataset.panel);
+        if (isFocusMode) {
+          panel.classList.toggle("hidden-focus", pNum !== currentStep);
+        } else {
+          panel.classList.remove("hidden-focus");
+        }
+      });
+
+      document.querySelectorAll(".step-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.step) === currentStep);
+      });
+    }
+
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      renderViewMode();
+      if (isFocusMode) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById(`panel${stepNum}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function completeAndNext(doneNum, nextNum) {
+      if (!completedSteps[doneNum]) {
+        completedSteps[doneNum] = true;
+        localStorage.setItem("tw_completed_steps_v2", JSON.stringify(completedSteps));
+        renderProgress();
+      }
+      goToStep(nextNum);
+      showToast(`✅ 步驟 ${doneNum} 已完成！繼續下一步！`);
+    }
+
+    // ==================== LANGUAGE ====================
+    function toggleLanguage() {
+      isBilingual = !isBilingual;
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll("[data-zh]").forEach(el => {
+        el.textContent = isBilingual ? (el.getAttribute("data-bi") || el.getAttribute("data-zh")) : el.getAttribute("data-zh");
+      });
+      document.getElementById("langToggleBtn").textContent = isBilingual ? "🌐 中英對照" : "🌐 繁體中文";
+      renderViewMode();
+      renderSubjectGallery();
+      renderProgress();
+    }
+
+    // ==================== PROGRESS ====================
+    function toggleStepDone(stepNum) {
+      completedSteps[stepNum] = !completedSteps[stepNum];
+      localStorage.setItem("tw_completed_steps_v2", JSON.stringify(completedSteps));
+      renderProgress();
+      if (completedSteps[stepNum]) showToast(`✅ 已標記步驟 ${stepNum} 為完成！`);
+    }
+
+    function renderProgress() {
+      let done = 0;
+      for (let i = 1; i <= 6; i++) {
+        const isDone = Boolean(completedSteps[i]);
+        if (isDone) done++;
+        const btn = document.getElementById(`doneBtn${i}`);
+        const panel = document.getElementById(`panel${i}`);
+        const tab = document.querySelector(`.step-tab[data-step="${i}"]`);
+        const dot = document.getElementById(`dot${i}`);
+        if (btn) {
+          btn.textContent = isDone
+            ? (isBilingual ? "✅ 已完成｜Done" : "✅ 已完成")
+            : (isBilingual ? "⬜ 標記完成｜Mark Done" : "⬜ 標記完成");
+          btn.classList.toggle("is-done", isDone);
+        }
+        if (panel) panel.classList.toggle("done-card", isDone);
+        if (tab) tab.classList.toggle("completed", isDone);
+        if (dot) dot.textContent = isDone ? "✓" : String(i);
+      }
+      document.getElementById("progressSummaryText").textContent = isBilingual
+        ? `進度 Progress: ${done} / 6`
+        : `完成進度：${done} / 6 步`;
+      document.getElementById("topProgressBar").style.width = `${Math.round((done / 6) * 100)}%`;
+    }
+
+    // ==================== CROSS-SUBJECT GALLERY ====================
+    function renderSubjectGallery() {
+      const tabs = document.getElementById("subjectTabs");
+      const preview = document.getElementById("subjectPreviewCard");
+      tabs.innerHTML = SUBJECT_EXAMPLES.map(s => `
+        <button onclick="selectSubjectExample('${s.id}')" class="subj-btn ${s.id === activeSubjectId ? 'active' : ''}">
+          ${isBilingual ? s.labelBi : s.labelZh}
+        </button>
+      `).join("");
+
+      const cur = SUBJECT_EXAMPLES.find(s => s.id === activeSubjectId) || SUBJECT_EXAMPLES[0];
+      preview.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:15.5px;font-weight:900;color:#1e1b4b;">${cur.topic}</div>
+            <div style="font-size:12.5px;color:#64748b;margin-top:2px;">建議 Google Drive 資料夾：<code>${cur.driveHint}</code></div>
+          </div>
+          <button onclick="applySubjectToGenerator('${cur.id}')" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:13px;">
+            ✨ 一鍵套用到步驟三
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:13px;">
+          <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px;"><strong style="color:#be123c;display:block;margin-bottom:4px;">Step 1 · Round 1</strong>${cur.r1}</div>
+          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:12px;"><strong style="color:#0369a1;display:block;margin-bottom:4px;">Step 2 · Peer Wall</strong>${cur.wall}</div>
+          <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;"><strong style="color:#047857;display:block;margin-bottom:4px;">Step 3 · Round 2</strong>${cur.r2}</div>
+          <div style="background:#faf5ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px;"><strong style="color:#6d28d9;display:block;margin-bottom:4px;">Step 4 · 5-Min Quiz</strong>${cur.quiz}</div>
+        </div>
+      `;
+    }
+
+    function selectSubjectExample(id) { activeSubjectId = id; renderSubjectGallery(); }
+
+    function applySubjectToGenerator(id) {
+      const cur = SUBJECT_EXAMPLES.find(s => s.id === id);
+      if (!cur) return;
+      document.getElementById("pgSubject").value = cur.subjectVal;
+      document.getElementById("pgClasses").value = cur.classes;
+      document.getElementById("pgTopic").value = cur.topic;
+      document.getElementById("pgDriveFolder").value = cur.driveHint;
+      document.getElementById("step1DriveQuickInput").value = cur.driveHint;
+      refreshPromptPreview();
+      goToStep(3);
+      showToast("✨ 已套用該科範例到步驟三提示詞產生器！");
+    }
+
+    // ==================== DRIVE SYNC ====================
+    function syncDriveFromStep1() {
+      const val = document.getElementById("step1DriveQuickInput").value;
+      document.getElementById("pgDriveFolder").value = val;
+      localStorage.setItem("tw_drive_folder", val);
+      refreshPromptPreview();
+    }
+    function syncDriveFromStep3() {
+      const val = document.getElementById("pgDriveFolder").value;
+      document.getElementById("step1DriveQuickInput").value = val;
+      localStorage.setItem("tw_drive_folder", val);
+      refreshPromptPreview();
+    }
+
+    // ==================== STEP 2: SMART FIREBASE CONFIG PARSER & TESTER ====================
+    function copyFirebaseRules() {
+      const rules = JSON.stringify({ rules: { lessons: { ".read": true, ".write": true } } }, null, 2);
+      navigator.clipboard.writeText(rules).then(() => showToast("📋 已複製 Firebase 永久規則！記得回 Rules 分頁貼上並按 Publish！"));
+    }
+
+    function parseFirebaseConfigPaste() {
+      const raw = document.getElementById("fbRawPasteBox").value;
+      const msg = document.getElementById("fbParseMsg");
+      if (!raw.trim()) { msg.textContent = ""; return; }
+
+      const found = [];
+      const mUrl = raw.match(/databaseURL\s*:\s*["'`](https:\/\/[^"'`\s]+)["'`]/i) || raw.match(/(https:\/\/[a-zA-Z0-9-]+\.[a-zA-Z0-9.-]*firebasedatabase\.app|https:\/\/[a-zA-Z0-9-]+\.firebaseio\.com)/i);
+      const mKey = raw.match(/apiKey\s*:\s*["'`]([^"'`\s]+)["'`]/i);
+      const mApp = raw.match(/appId\s*:\s*["'`]([^"'`\s]+)["'`]/i);
+
+      if (mUrl && mUrl[1]) {
+        document.getElementById("fbDbUrlInput").value = mUrl[1].replace(/\/$/, "");
+        found.push("Database URL");
+      }
+      if (mKey && mKey[1]) {
+        document.getElementById("fbApiKeyInput").value = mKey[1];
+        found.push("apiKey");
+      }
+      if (mApp && mApp[1]) {
+        document.getElementById("fbAppIdInput").value = mApp[1];
+        found.push("appId");
+      }
+
+      if (found.length > 0) {
+        msg.style.color = "#059669";
+        msg.textContent = `✅ 太好了！已自動抽出：${found.join("、")}${!mUrl ? "（請記得把第 4 步的 Database URL 貼入第 1 格）" : ""}`;
+        saveTeacherConfigAndRefreshPrompt();
+      } else {
+        msg.style.color = "#b45309";
+        msg.textContent = "🤔 未偵測到 firebaseConfig 格式，你也可以直接手動貼入下方 3 個欄位。";
+      }
+    }
+
+    function saveTeacherConfigAndRefreshPrompt() {
+      localStorage.setItem("tw_fb_url", document.getElementById("fbDbUrlInput").value.trim());
+      localStorage.setItem("tw_fb_key", document.getElementById("fbApiKeyInput").value.trim());
+      localStorage.setItem("tw_fb_app", document.getElementById("fbAppIdInput").value.trim());
+      localStorage.setItem("tw_cf_url", document.getElementById("cfWorkerUrlInput").value.trim());
+      refreshPromptPreview();
+      updateStep3FirebaseBanner();
+    }
+
+    function updateStep3FirebaseBanner() {
+      const url = document.getElementById("fbDbUrlInput").value.trim();
+      const key = document.getElementById("fbApiKeyInput").value.trim();
+      const bar = document.getElementById("step3FirebaseStatusBar");
+      if (url && key) {
+        bar.style.background = "#ecfdf5";
+        bar.style.borderColor = "#34d399";
+        bar.style.color = "#065f46";
+        bar.innerHTML = `<span>✅ 太棒了！你的專屬 Firebase 資料庫設定已自動嵌入右方指令中！</span><span style="font-family:monospace;font-size:12px;">${url}</span>`;
+      } else {
+        bar.style.background = "#fef3c7";
+        bar.style.borderColor = "#fcd34d";
+        bar.style.color = "#92400e";
+        bar.innerHTML = `<span>⚠️ 尚未偵測到步驟二的 Firebase 設定（你仍可先預覽指令，完成步驟二後會自動填入！）</span><button onclick="goToStep(2)" class="btn btn-amber" style="min-height:34px;padding:5px 12px;font-size:12.5px;">回去填 Firebase →</button>`;
+      }
+    }
+
+    async function testTeacherFirebase() {
+      const url = document.getElementById("fbDbUrlInput").value.trim().replace(/\/$/, "");
+      const badge = document.getElementById("fbTestBadge");
+      if (!url || !url.startsWith("https://")) {
+        badge.style.background = "#ffe4e6"; badge.style.color = "#9f1239"; badge.style.borderColor = "#fda4af";
+        badge.textContent = "❌ 請先填寫 https:// 網址";
+        showToast("請先把第 4 步的 Database URL 貼到第 1 格！");
+        return;
+      }
+      badge.textContent = "⏳ 正在測試連線...";
+      try {
+        const resp = await fetch(`${url}/lessons.json?shallow=true`);
+        if (resp.ok) {
+          badge.style.background = "#d1fae5"; badge.style.color = "#065f46"; badge.style.borderColor = "#34d399";
+          badge.textContent = "✅ 連線成功！(200 OK)";
+          showToast("🎉 恭喜！你的 Firebase 學生數據收集箱已準備就緒！");
+        } else {
+          badge.style.background = "#ffe4e6"; badge.style.color = "#9f1239"; badge.style.borderColor = "#fda4af";
+          badge.textContent = `❌ HTTP ${resp.status}（請檢查 Rules 是否已按 Publish）`;
+          showToast(`HTTP ${resp.status}：請回 Firebase Rules 分頁貼上規則並按藍色 Publish！`);
+        }
+      } catch {
+        badge.style.background = "#ffe4e6"; badge.style.color = "#9f1239"; badge.style.borderColor = "#fda4af";
+        badge.textContent = "❌ 無法連線（請檢查網址或網路）";
+      }
+    }
+
+    // ==================== STEP 3: PROMPT GENERATOR & ONE-CLICK HTML SAVER ====================
+    function refreshPromptPreview() {
+      const subject = document.getElementById("pgSubject").value;
+      const classes = document.getElementById("pgClasses").value.trim() || "F.2 (2A–2E)";
+      const topic = document.getElementById("pgTopic").value.trim() || "[填入你的課題]";
+      const driveFolder = document.getElementById("pgDriveFolder").value.trim() || "[填入你的 Google Drive 資料夾或檔案名稱]";
+      const langMode = document.getElementById("pgLangMode").value;
+      const groupCount = document.getElementById("pgGroupCount").value || "9";
+      const teacherPwd = document.getElementById("pgTeacherPwd").value.trim() || "teacher2026";
+      const extraNotes = document.getElementById("pgExtraNotes").value.trim();
+
+      const fbUrl = document.getElementById("fbDbUrlInput").value.trim() || "[貼上你的 Firebase Database URL]";
+      const fbKey = document.getElementById("fbApiKeyInput").value.trim() || "[貼上你的 Firebase apiKey]";
+      const fbApp = document.getElementById("fbAppIdInput").value.trim() || "[貼上你的 Firebase appId]";
+      const cfUrl = document.getElementById("cfWorkerUrlInput").value.trim();
+
+      const mods = [];
+      if (document.getElementById("modDragSentence").checked) mods.push("- Uniform Drag & Drop / Tap-to-Place sentence builders (each item on a new line for easy reading)");
+      if (document.getElementById("modPeerWall").checked) mods.push("- Padlet-style Peer Review Wall with 👍 Likes, Evidence-Match Check (✅ Matches / ⚠️ Doesn't Match), and quick feedback chips");
+      if (document.getElementById("modGrowthCard").checked) mods.push("- Flexible Visible Growth flow: Mode A (Confirmed Accurate — no forced edit) vs Mode B (Revise v1 → v2) + auto-generated Visible Growth Card");
+      if (document.getElementById("modQuiz").checked) mods.push("- Final 5-Min Mastery Quiz (4 diagnostic MCQs saved individually under quizzes/{classNo}) + Teacher Panel live Per-Question Accuracy Bar Chart (Chart.js)");
+      if (document.getElementById("modFlowchart").checked) mods.push("- Bonus Step 5: Interactive Summary Flowchart Builder with one-click Download PNG revision card");
+      if (document.getElementById("modAiCoach").checked) mods.push(`- Embedded Socratic AI Coach drawer (pre-filled Cloudflare Workers AI URL: "${cfUrl || "[貼上你的 Worker URL]"}", 6 turns/group, 8s cooldown, Firebase aiChat sync, Anonymous Q&A monitor, and Copy Prompt fallback)`);
+
+      const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 28) || "my_lesson";
+
+      const prompt = `Please read my teaching materials in Google Drive folder/file "${driveFolder}" and build a single-file, iPad-friendly (touch targets >= 44px) interactive classroom HTML web app.
+
+1. Lesson Info:
+- Subject: ${subject}
+- Form & Classes: ${classes}
+- Topic & Core Inquiry Problem: ${topic}
+- Language Mode: ${langMode} (NEVER Chinese-only if English-default)
+${extraNotes ? `- Extra Pedagogical Constraints: ${extraNotes}\n` : ""}
+2. 5-Step Classroom Flow & School Pillars (Embracing Mistakes, Visible Growth, Deliberate Practice):
+- Step 1: Round 1 Discovery Activity
+- Step 2: Peer Review Wall
+- Step 3: Round 2 & Visible Growth
+- Step 4: Final 5-Min Mastery Quiz
+- Step 5: Bonus Summary Activity
+Include these selected modules:
+${mods.join("\n")}
+
+3. Teacher Control Panel (Password: "${teacherPwd}"):
+- 5-step independent pacing locks + full-screen "Pause iPads" overlay
+- Per-class group count selector (default ${groupCount}, adjustable 4–12, preserved on Clear Class Data)
+- Anonymous Projection Mode (Team Alpha – Team Mu) + Smart Conflict Detector + Auto-Fill Demo + CSV Export
+
+4. Pre-Connected Firebase Realtime Database (My Own Database):
+- Unique LESSON_ID: "${slug}_v1"
+- databaseURL: "${fbUrl}"
+- apiKey: "${fbKey}"
+- appId: "${fbApp}"
+- Namespace: lessons/\${LESSON_ID}/\${className}/{groups, peerReviews, quizzes, control}
+- Include live status pill ("Cloud Sync Active") and automatic cross-tab localStorage fallback if offline.
+
+Deliver as one self-contained .html file ready for GitHub Pages (CDN-only Tailwind CSS, Chart.js, Firebase v10 compat SDK).`;
+
+      document.getElementById("generatedPromptPreview").textContent = prompt;
+    }
+
+    function copyGeneratedPrompt() {
+      const txt = document.getElementById("generatedPromptPreview").textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast("📋 已複製完整指令！現在點「打開 Gemini」貼上即可！"));
+    }
+
+    function cleanHtmlCode(raw) {
+      let s = raw.trim();
+      const fenced = s.match(/```(?:html)?\s*([\s\S]*?)```/i);
+      if (fenced) s = fenced[1].trim();
+      return s;
+    }
+
+    function getCleanHtmlFilename() {
+      let name = (document.getElementById("htmlSaverFilename").value || "my-lesson").trim();
+      name = name.replace(/\.html?$/i, "").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "") || "my-lesson";
+      return `${name}.html`;
+    }
+
+    function downloadGeneratedHtmlFile() {
+      const code = cleanHtmlCode(document.getElementById("htmlSaverCode").value);
+      if (!code || (!code.includes("<html") && !code.includes("<!DOCTYPE"))) {
+        showToast("請先把 AI 產生的完整 HTML 程式碼貼入框內！");
+        return;
+      }
+      const fname = getCleanHtmlFilename();
+      document.getElementById("ghFileInput").value = fname;
+      buildGithubUrl();
+
+      const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`📥 已下載 ${fname}！檔名亦已自動同步到步驟四！`);
+    }
+
+    function previewGeneratedHtmlFile() {
+      const code = cleanHtmlCode(document.getElementById("htmlSaverCode").value);
+      if (!code) { showToast("請先貼入 HTML 程式碼！"); return; }
+      const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+      window.open(URL.createObjectURL(blob), "_blank");
+    }
+
+    // ==================== STEP 4: GITHUB URL BUILDER & OFFLINE QR ====================
+    function buildGithubUrl() {
+      const user = document.getElementById("ghUserInput").value.trim().replace(/^@/, "");
+      const repo = document.getElementById("ghRepoInput").value.trim().replace(/^\/|\/$/g, "");
+      let file = document.getElementById("ghFileInput").value.trim().replace(/^\//, "");
+      localStorage.setItem("tw_gh_user", user);
+      localStorage.setItem("tw_gh_repo", repo);
+      localStorage.setItem("tw_gh_file", file);
+      if (!user) return;
+      if (file && !file.endsWith(".html")) file += ".html";
+      const full = `https://${user}.github.io/${repo || "class-lab"}/${file || "f2-lesson1.html"}`;
+      document.getElementById("qrUrlInput").value = full;
+    }
+
+    function openClassroomUrl() {
+      const url = document.getElementById("qrUrlInput").value.trim();
+      if (!url || !url.startsWith("http")) { showToast("請先填寫 GitHub 用戶名或完整網址！"); return; }
+      window.open(url, "_blank");
+    }
+
+    function copyClassroomUrl() {
+      const url = document.getElementById("qrUrlInput").value.trim();
+      if (!url) { showToast("目前還沒有網址可複製！"); return; }
+      navigator.clipboard.writeText(url).then(() => showToast("📋 已複製課堂網址！"));
+    }
+
+    function generateClassroomQR() {
+      const url = document.getElementById("qrUrlInput").value.trim();
+      if (!url || !url.startsWith("http")) {
+        showToast("請先輸入有效的 https:// 網址！");
+        return;
+      }
+      try {
+        const wrap = document.getElementById("qrPreviewWrap");
+        wrap.innerHTML = "";
+        const canvas = MiniQR.renderToCanvas(url, 186);
+        canvas.style.maxWidth = "100%";
+        canvas.style.height = "auto";
+        wrap.appendChild(canvas);
+        lastGeneratedQrCanvas = MiniQR.renderToCanvas(url, 480); // Crisp high-res copy for download/projection
+        document.getElementById("qrActionRow").style.display = "flex";
+        showToast("📱 已生成高清課堂 QR Code！");
+      } catch (err) {
+        showToast("❌ " + err.message);
+      }
+    }
+
+    function downloadQR() {
+      if (!lastGeneratedQrCanvas) return;
+      const link = document.createElement("a");
+      link.download = "Classroom_Interactive_HTML_QR.png";
+      link.href = lastGeneratedQrCanvas.toDataURL("image/png");
+      link.click();
+      showToast("📥 已下載高清 QR Code 圖片！");
+    }
+
+    function openFullscreenQR() {
+      if (!lastGeneratedQrCanvas) return;
+      const wrap = document.getElementById("qrFullscreenCanvasWrap");
+      wrap.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = lastGeneratedQrCanvas.toDataURL("image/png");
+      img.style.width = "300px";
+      img.style.height = "300px";
+      img.style.display = "block";
+      wrap.appendChild(img);
+      document.getElementById("qrFullscreenUrlText").textContent = document.getElementById("qrUrlInput").value.trim();
+      openModal("qrModal");
+    }
+
+    // ==================== STEP 5: CLOUDFLARE WORKER ====================
+    function copyWorkerCode() {
+      navigator.clipboard.writeText(WORKER_JS_TEMPLATE).then(() => showToast("📋 已複製 worker.js 程式碼！"));
+    }
+
+    async function testTeacherWorker() {
+      const url = document.getElementById("cfWorkerUrlInput").value.trim();
+      const badge = document.getElementById("workerPingBadge");
+      if (!url) { showToast("請先貼上 Cloudflare Worker 網址！"); return; }
+      badge.textContent = "測試中...";
+      try {
+        const r = await fetch(url, { method: "OPTIONS" });
+        badge.style.background = "#d1fae5"; badge.style.color = "#065f46"; badge.style.borderColor = "#34d399";
+        badge.textContent = `✅ 可連線 (HTTP ${r.status})`;
+        showToast("✅ Cloudflare AI Worker 連線正常！");
+      } catch {
+        badge.style.background = "#ffe4e6"; badge.style.color = "#9f1239"; badge.style.borderColor = "#fda4af";
+        badge.textContent = "❌ 無法連線";
+      }
+    }
+
+    // ==================== STEP 6: INTERACTIVE PRE-LESSON CHECKLIST ====================
+    function togglePreCheck(el, idx) {
+      preChecks[idx] = !preChecks[idx];
+      el.classList.toggle("checked", preChecks[idx]);
+      el.querySelector(".pc-icon").textContent = preChecks[idx] ? "✅" : "⬜";
+      const total = Object.values(preChecks).filter(Boolean).length;
+      document.getElementById("preCheckBanner").style.display = total === 5 ? "flex" : "none";
+      if (total === 5) showToast("🏆 課前 5 項檢查全部完成，準備開課！");
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("workerCodeBox").textContent = WORKER_JS_TEMPLATE;
+      document.getElementById("fbDbUrlInput").value = localStorage.getItem("tw_fb_url") || "";
+      document.getElementById("fbApiKeyInput").value = localStorage.getItem("tw_fb_key") || "";
+      document.getElementById("fbAppIdInput").value = localStorage.getItem("tw_fb_app") || "";
+      document.getElementById("cfWorkerUrlInput").value = localStorage.getItem("tw_cf_url") || "";
+      const savedDrive = localStorage.getItem("tw_drive_folder") || "";
+      document.getElementById("step1DriveQuickInput").value = savedDrive;
+      document.getElementById("pgDriveFolder").value = savedDrive;
+      document.getElementById("ghUserInput").value = localStorage.getItem("tw_gh_user") || "";
+      if (localStorage.getItem("tw_gh_repo")) document.getElementById("ghRepoInput").value = localStorage.getItem("tw_gh_repo");
+      if (localStorage.getItem("tw_gh_file")) document.getElementById("ghFileInput").value = localStorage.getItem("tw_gh_file");
+      buildGithubUrl();
+      applyLanguage();
+      refreshPromptPreview();
+      updateStep3FirebaseBanner();
+    });
+  </script>
+</body>
+</html>
